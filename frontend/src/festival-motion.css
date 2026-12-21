@@ -1,0 +1,417 @@
+/* Festival entrances use the individual translate property so card hover
+   transforms and the gallery's page turns can keep their own animations. */
+@keyframes festival-rise {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes festival-art-in {
+  from { opacity: 0; translate: 24px 0; scale: .96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+.festival-ready .ts-hero-left > * {
+  animation: hero-slide-in .7s cubic-bezier(.16, 1, .3, 1) both;
+}
+.festival-ready .ts-hero-left > :nth-child(2) { animation-delay: 70ms; }
+.festival-ready .ts-hero-left > .ts-hero-title {
+  animation: none;
+}
+.festival-ready .ts-hero-left > :nth-child(4) { animation-delay: 230ms; }
+.festival-ready .ts-hero-left > :nth-child(5) { animation-delay: 290ms; }
+.festival-ready .ts-hero-left > :nth-child(6) { animation-delay: 350ms; }
+.festival-ready .ts-hero-left > :nth-child(7) { animation-delay: 410ms; }
+.festival-ready .ts-hero-left > :nth-child(8) { animation-delay: 470ms; }
+.festival-ready .ts-hero-right {
+  animation: hero-slide-in .95s cubic-bezier(.16, 1, .3, 1) 160ms both;
+}
+
+@keyframes hero-slide-in {
+  from { opacity: 0; translate: -28px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Keep the hero hidden until the loading screen finishes. Its entrance
+   animations then start once, together with the visible page. */
+.festival-booting #home .ts-hero-left,
+.festival-booting #home .ts-hero-right {
+  visibility: hidden;
+}
+.festival-booting #home .ts-hero-left *,
+.festival-booting #home .ts-hero-right {
+  animation: none !important;
+}
+
+/* Size the event name to its column and leave room for the italic overhang. */
+#home .ts-hero-left { container-type: inline-size; }
+#home .ts-hero-title {
+  font-size: clamp(2.4rem, 6.4vw, 6.4rem);
+  font-size: clamp(2.4rem, 14cqw, 6.4rem);
+  line-height: .98;
+  white-space: nowrap;
+  padding: .02em .14em .04em .04em;
+  margin: -3px 0 2px -.04em;
+  overflow: visible;
+  animation: none;
+}
+#home .ts-hero-title > span {
+  display: inline-block;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+  animation: none;
+}
+#home .ts-hero-title .ts-title-black { color: #111; }
+#home .ts-hero-title .ts-title-red { color: #d7192d; }
+
+.festival-ready #home .ts-hero-title > span {
+  animation: hero-word-in .85s cubic-bezier(.16, 1, .3, 1) both;
+}
+.festival-ready #home .ts-hero-title .ts-title-black { animation-delay: 120ms; }
+.festival-ready #home .ts-hero-title .ts-title-red { animation-delay: 360ms; }
+
+@keyframes hero-word-in {
+  0% { opacity: 0; transform: translateX(-.45em) skewX(-7deg); filter: brightness(1.35); }
+  75% { opacity: 1; transform: translateX(.025em) skewX(1deg); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+#home .ts-hero-year {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 14px 4px 9px;
+  margin: -5px 0 12px;
+  border: 0;
+  background: none;
+  color: #fcf3ea;
+  -webkit-text-stroke: 0;
+  animation: none;
+}
+#home .ts-hero-year::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, #d7192d 0 7%, #171512 7% 90%, #d7192d 90%);
+  clip-path: polygon(3% 0, 100% 0, 96% 24%, 100% 24%, 95% 49%, 98% 49%, 92% 100%, 0 100%);
+}
+#home .hero-year-number {
+  font: italic 900 clamp(1.8rem, 3vw, 3rem) / .98 var(--font-condensed);
+  letter-spacing: .015em;
+}
+.festival-ready #home .ts-hero-year {
+  animation: none;
+}
+.festival-ready #home .ts-hero-year::before {
+  transform-origin: left center;
+  animation: hero-ink-splash .65s cubic-bezier(.16, 1, .3, 1) 1120ms both;
+}
+.festival-ready #home .hero-year-number {
+  animation: hero-year-splash .55s cubic-bezier(.16, 1, .3, 1) 1260ms both;
+}
+
+@keyframes hero-ink-splash {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes hero-year-splash {
+  0% { opacity: 0; translate: -24px 0; scale: .92 1; }
+  75% { opacity: 1; translate: 2px 0; scale: 1.04 1; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+.festival-ready #home .ts-hero-festival-title { animation-delay: 1530ms; }
+.festival-ready #home .ts-hero-tagline { animation-delay: 1600ms; }
+.festival-ready #home .ts-hero-event-details { animation-delay: 800ms; }
+.festival-ready #home .ts-hero-cta-wrapper { animation: none; }
+.festival-ready #home .ts-hero-cta-wrapper > button {
+  animation: hero-button-pop .6s cubic-bezier(.16, 1, .3, 1) 900ms both;
+}
+.festival-ready #home .ts-hero-cta-wrapper > button:nth-child(2) {
+  animation-delay: 1020ms;
+}
+
+@keyframes hero-button-pop {
+  0% { opacity: 0; translate: 0 10px; scale: .76; }
+  65% { opacity: 1; translate: 0 -2px; scale: 1.07; }
+  85% { translate: 0 0; scale: .98; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes hero-heading-in {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes hero-copy-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hero-details-in {
+  from { opacity: 0; translate: -10px 0; scale: .97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+.festival-ready #home .ts-hero-festival-title {
+  animation: hero-heading-in .65s cubic-bezier(.16, 1, .3, 1) 1530ms both;
+}
+.festival-ready #home .ts-hero-tagline {
+  animation: hero-copy-in .85s ease-out 1600ms both;
+}
+.festival-ready #home .ts-hero-event-details {
+  animation: hero-details-in .6s cubic-bezier(.16, 1, .3, 1) 1760ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-ready #home .ts-hero-title > span,
+  .festival-ready #home .ts-hero-year,
+  .festival-ready #home .ts-hero-year::before,
+  .festival-ready #home .hero-year-number,
+  .festival-ready #home .ts-hero-cta-wrapper > button { animation: none; }
+}
+
+/* Keep the title and edition together, with space around the supporting copy. */
+#home .ts-hero-kicker {
+  margin: 4px 0 16px;
+}
+#home .ts-hero-title {
+  margin-bottom: 0;
+  padding-bottom: .02em;
+}
+#home .ts-hero-year {
+  margin: -2px 0 24px;
+}
+#home .ts-hero-festival-title {
+  margin-bottom: 8px;
+}
+#home .ts-hero-tagline {
+  max-width: 460px;
+  margin-bottom: 22px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #413a35;
+}
+
+/* Highlight the prize before the date and registration actions. */
+#home .hero-prize-pool {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 16px;
+  padding: 8px 16px 8px 9px;
+  border: 1px solid #b5873b;
+  border-left: 3px solid #b5873b;
+  background: linear-gradient(110deg, #fff8e9, #f6e6c6);
+  box-shadow: 3px 3px 0 #d2b47e;
+}
+#home .hero-prize-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  background: #292017;
+  color: #ffd176;
+}
+#home .hero-prize-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#home .hero-prize-label {
+  font: 700 .65rem / 1.2 var(--font-mono);
+  letter-spacing: .09em;
+  color: #70501d;
+}
+#home .hero-prize-copy strong {
+  font: 900 clamp(1.5rem, 2.5vw, 2.15rem) / 1 var(--font-condensed);
+  color: #24190c;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#home .hero-prize-amount > [aria-hidden="true"] {
+  display: inline-block;
+  min-width: 9ch;
+}
+#home .hero-prize-pool { position: relative; overflow: hidden; }
+#home .hero-prize-pool::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -40%;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, #fff8d8c0, transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.festival-ready #home .hero-prize-pool { animation-delay: 1680ms; }
+.festival-ready #home .hero-prize-pool::after {
+  animation: prize-glint 3.8s ease-in-out 2200ms infinite;
+}
+@keyframes prize-glint {
+  0%, 55% { left: -40%; }
+  85%, 100% { left: 120%; }
+}
+.festival-ready #home .ts-hero-event-details { animation-delay: 1760ms; }
+.festival-ready #home .ts-hero-cta-wrapper > button { animation-delay: 1860ms; }
+.festival-ready #home .ts-hero-cta-wrapper > button:nth-child(2) { animation-delay: 1980ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-ready #home .hero-prize-pool::after { animation: none; }
+}
+
+.festival-pending { opacity: 0; }
+.festival-pending.festival-revealed {
+  animation: festival-rise .7s cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms) both;
+}
+.festival-pending.festival-revealed.ts-about-right-visual {
+  animation-name: festival-art-in;
+}
+
+/* Give chapter headings a visible frame and a large, quiet chapter number. */
+main .ts-section-header-editorial {
+  position: relative;
+  border-bottom: 0;
+  border-left: 4px solid #d7192d;
+  padding: 6px 16px 10px 20px;
+}
+main .ts-section-header-editorial::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  width: min(220px, 45%);
+  height: 2px;
+  background: linear-gradient(90deg, #d7192d 0 30%, currentColor 30% 100%);
+  opacity: .65;
+  pointer-events: none;
+}
+main .ts-section-header-editorial .ts-red-dash {
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+}
+
+/* A printed ticket treatment for the agenda and a clear active state. */
+.ts-schedule-section {
+  background-image: radial-gradient(#11111114 1px, transparent 1px);
+  background-size: 15px 15px;
+}
+.ts-schedule-section .ts-cal-row .ts-cal-event {
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+.ts-schedule-section .ts-cal-row:hover .ts-cal-event {
+  box-shadow: 4px 4px 0 #d7192d;
+}
+.ts-schedule-section .ts-cal-row.is-expanded .ts-cal-event {
+  border-left: 4px solid #d7192d;
+  box-shadow: 4px 4px 0 #d7192d;
+}
+
+/* Separate FAQ entries into numbered, interactive panels. */
+.ts-faq-section .ts-faq-accordion-list {
+  display: grid;
+  gap: 12px;
+  border: 0;
+}
+.ts-faq-section .ts-faq-item {
+  background: #fffaf4;
+  border: 1px solid #111;
+  border-left: 4px solid #111;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.ts-faq-section .ts-faq-item:hover,
+.ts-faq-section .ts-faq-item.is-open {
+  border-left-color: #d7192d;
+  box-shadow: 4px 4px 0 #d7192d;
+}
+.ts-faq-section .ts-faq-answer-panel {
+  animation: festival-rise .32s ease both;
+}
+.ts-faq-section .ts-faq-toggle-icon {
+  transition: color .2s ease, rotate .25s ease;
+}
+.ts-faq-section .is-open .ts-faq-toggle-icon { color: #d7192d; }
+
+.shirom-events .se-card {
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shirom-events .se-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 5px 7px 0 #d7192d;
+  }
+  .shirom-events .se-card .se-illustration {
+    transition: transform .45s cubic-bezier(.16, 1, .3, 1);
+  }
+  .shirom-events .se-card:hover .se-illustration { transform: scale(1.045); }
+}
+
+@media (max-width: 600px) {
+  main .ts-section-header-editorial { padding-left: 12px; }
+  main .ts-section-header-editorial::after { left: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-ready .ts-hero-left > *,
+  .festival-ready .ts-hero-right,
+  .festival-pending,
+  .festival-pending.festival-revealed,
+  .ts-faq-section .ts-faq-answer-panel {
+    animation: none !important;
+    opacity: 1;
+    translate: none;
+    scale: none;
+    clip-path: none;
+  }
+}
+
+/* Keep both countdown captions on the same type scale at every breakpoint. */
+#countdown .countdown-left-face,
+#countdown .countdown-right-face {
+  font-family: var(--font-condensed);
+  font-size: clamp(2.8rem, 5.1vw, 4.8rem);
+  font-weight: 900;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  padding: 0;
+}
+
+#countdown .countdown-left-live,
+#countdown .ts-countdown-starts {
+  color: #fcf3ea;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  text-shadow: 3px 3px 0 #d7192d;
+  filter: none;
+  animation: none;
+}
+
+@media (min-width: 981px) {
+  #countdown .countdown-stage { column-gap: clamp(24px, 2.5vw, 40px); }
+  #countdown .countdown-side-left { justify-self: end; }
+  #countdown .countdown-side-right { justify-self: start; }
+}
+
+@media (max-width: 980px) {
+  #countdown .countdown-left-face,
+  #countdown .countdown-right-face {
+    font-size: clamp(2.1rem, 5.4vw, 3.4rem);
+  }
+}
+
+@media (max-width: 480px) {
+  #countdown .countdown-left-face,
+  #countdown .countdown-right-face {
+    font-size: clamp(1.5rem, 7vw, 1.9rem);
+  }
+}

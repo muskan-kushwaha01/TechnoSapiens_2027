@@ -1,0 +1,45 @@
+.ts-schedule-section .ts-cal-agenda {
+  position: relative;
+}
+
+.ts-schedule-section .ts-cal-traveler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #d7192d;
+  box-shadow: 0 0 0 3px #d7192d44, 0 0 14px #d7192d99;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ts-schedule-section .ts-cal-dot {
+  visibility: hidden;
+  box-shadow: none;
+  transform: none;
+}
+
+#schedule .ts-cal-row.is-expanded .ts-cal-dot { transform: none; }
+
+.ts-schedule-section .ts-cal-event-trigger {
+  cursor: default;
+}
+
+.ts-schedule-section .ts-cal-row:not(.is-expanded) .ts-cal-event,
+.ts-schedule-section .ts-cal-row:not(.is-expanded):hover .ts-cal-event {
+  box-shadow: none;
+}
+
+#schedule .ts-cal-row.is-expanded .ts-cal-event {
+  border-left: 3px solid #d7192d;
+  background: #fff4ed;
+  box-shadow: 0 0 0 1px #d7192d55, 3px 3px 0 #d7192d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-schedule-section .ts-cal-traveler { display: none; }
+}

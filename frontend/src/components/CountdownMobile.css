@@ -1,0 +1,82 @@
+.countdown-mobile-heading { display: none; }
+
+@media (max-width: 768px) {
+  #countdown .countdown-stage {
+    --heading-size: clamp(1.5rem, 7vw, 1.9rem);
+    display: block;
+    padding-top: calc(var(--heading-size) * 1.05 + 16px);
+  }
+
+  #countdown .countdown-side { display: none; }
+
+  #countdown .countdown-mobile-heading {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: max-content;
+    font: 900 var(--heading-size) / 1.05 var(--font-condensed);
+    letter-spacing: .045em;
+    color: #fcf3ea;
+    text-shadow: 2px 2px 0 #d7192d;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  #countdown .countdown-mobile-heading:not(.is-started) {
+    top: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+
+  #countdown .countdown-mobile-heading.is-started {
+    animation: mobile-countdown-heading 1s cubic-bezier(.22, 1, .36, 1) 1000ms both;
+  }
+
+  #countdown .countdown-mobile-heading span {
+    display: inline-block;
+    white-space: pre;
+    opacity: 0;
+  }
+  #countdown .countdown-mobile-heading.is-started span {
+    animation: mobile-countdown-letter .01s linear calc(var(--letter-index) * 50ms) both;
+  }
+
+  @keyframes mobile-countdown-letter {
+    to { opacity: 1; }
+  }
+
+  @keyframes mobile-countdown-heading {
+    0% {
+      top: 50%;
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.4);
+    }
+    100% {
+      top: 0;
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+  }
+
+  #countdown .countdown-stage .countdown-grid.is-revealed .count {
+    transition-delay: calc(450ms + var(--card-idx, 0) * 65ms);
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  #countdown .countdown-mobile-heading,
+  #countdown .countdown-mobile-heading.is-started {
+    top: 0;
+    opacity: 1;
+    transform: translateX(-50%);
+    animation: none;
+  }
+  #countdown .countdown-mobile-heading span {
+    opacity: 1;
+    animation: none !important;
+  }
+  #countdown .countdown-stage .countdown-grid.is-revealed .count {
+    transition-delay: 0ms;
+  }
+}

@@ -1,0 +1,75 @@
+/* Shared edge spacing keeps public sections aligned at native browser zoom. */
+:root {
+  --page-gutter: clamp(16px, 4vw, 64px);
+}
+
+.ts-container,
+.ts-hero-container,
+.ts-navbar-container {
+  width: 100%;
+  max-width: none;
+  padding-inline: var(--page-gutter);
+}
+
+.ts-hero-grid,
+.ts-about-layout,
+.shirom-events .se-grid,
+.ts-cal-agenda,
+.ts-cta-box {
+  min-width: 0;
+}
+
+.ts-hero-grid {
+  gap: clamp(20px, 3vw, 48px);
+}
+.ts-hero-right .manga-hero-art {
+  width: 100%;
+  max-width: 720px;
+}
+
+/* Keep the book and its tabs within the same page gutters. */
+.ts-gallery-main-wrapper {
+  width: 100%;
+  max-width: none;
+  padding-inline: calc(var(--page-gutter) + 20px);
+}
+.ts-gallery-heading-container.ts-container {
+  max-width: none;
+  padding-inline: var(--page-gutter);
+}
+.ts-memory-book-shell { max-width: 1320px; }
+
+/* Laptop widths retain the two-column hero. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ts-hero-grid {
+    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+    min-height: clamp(300px, 38vw, 420px);
+  }
+  .ts-hero-section .ts-hero-title {
+    font-size: clamp(2.4rem, 5.3vw, 3.5rem);
+    white-space: nowrap;
+  }
+  .ts-hero-section .ts-hero-event-details {
+    gap: 8px;
+    padding: 9px 10px;
+  }
+  .ts-hero-section .ts-detail-item { font-size: .78rem; }
+  .ts-hero-section .ts-hero-cta-wrapper { gap: 10px; }
+}
+
+/* Use the existing navigation drawer before the desktop links collide. */
+@media (max-width: 1050px) {
+  .ts-navbar-header .ts-desktop-nav { display: none; }
+  .ts-navbar-header .ts-nav-toggle { display: flex; }
+  .ts-navbar-container { gap: 12px; }
+}
+
+@media (max-width: 768px) {
+  .ts-hero-grid { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+  .ts-hero-right .manga-hero-art { max-width: 560px; }
+  .ts-gallery-main-wrapper { padding-inline: var(--page-gutter); }
+}
+
+@media (max-width: 480px) {
+  .ts-navbar-container { padding-inline: 12px; }
+}

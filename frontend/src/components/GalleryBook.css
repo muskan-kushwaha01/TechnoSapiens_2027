@@ -1,0 +1,2105 @@
+/**
+ * =========================================================================
+ * TECHNOSAPIENS 2027 — INTERACTIVE JAPANESE MANGA-INSPIRED MEMORY BOOK CSS
+ * AIEC @ Institute of Information Technology & Management (IITM)
+ * 
+ * Complete Refinements:
+ * 1. Continuous Japanese animation-inspired college illustration on Welcome spread.
+ *    Single smaller WELCOME heading on right page only (desktop) and mobile portrait.
+ * 2. Integrated printed page numbering (1, 2, 3...) inside bottom center of pages.
+ *    No duplicate text, external status bar, or Page X of Y counters below album.
+ * 3. Event Introduction Page: Heading + ONE photo placeholder together on same page.
+ * 4. Event Photo Pages: Exactly TWO vertically stacked rectangular photos per page.
+ * 5. Cumulative Left-Side Bookmark Movement: Visited bookmarks stay on left, unvisited
+ *    remain on right. All bookmarks permanently RED with zero overlap.
+ * 6. Viewport-stable fixed portal lightbox with scroll restoration & pinned X button.
+ * =========================================================================
+ */
+
+/* =========================================================================
+   1. SECTION CONTAINER & BACKGROUND
+   ========================================================================= */
+.ts-gallery-book-section {
+  position: relative;
+  width: 100%;
+  padding: 64px 0 72px;
+  background-color: var(--bg-primary, #FCF3EA);
+  color: var(--text-primary, #111111);
+  overflow-x: hidden;
+}
+
+.ts-gallery-bg-mesh {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#111111 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.ts-gallery-main-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 46px; /* Dedicated clearance for vertical edge tabs */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Desktop heading alignment: use full section width for .ts-container heading
+   while keeping .ts-gallery-main-wrapper inner box (1108px) & album unchanged */
+@media (min-width: 769px) {
+  .ts-gallery-book-section {
+    padding: 64px 0 72px;
+  }
+
+  .ts-gallery-main-wrapper {
+    max-width: 1248px;
+    padding: 0 70px;
+  }
+}
+
+/* =========================================================================
+   2. MEMORY BOOK SHELL & 3D HARDCOVER
+   ========================================================================= */
+.ts-memory-book-shell {
+  position: relative;
+  width: 100%;
+  max-width: 1060px;
+  perspective: 2000px;
+  margin: 0 auto;
+}
+
+/* CLOSED BOOK COVER WITH "TAP THE ALBUM" INSTRUCTION */
+.ts-book-cover {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  min-height: 520px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #1C1B19 0%, #111111 100%);
+  border: 4px solid #111111;
+  border-radius: 8px;
+  box-shadow: 
+    8px 12px 28px rgba(0, 0, 0, 0.35),
+    inset 0 0 40px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 44px 32px;
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.22s ease;
+  user-select: none;
+}
+
+.ts-book-cover:hover {
+  transform: translateY(-3px) rotateX(1deg);
+  box-shadow: 12px 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.ts-cover-emboss-frame {
+  width: 100%;
+  border: 2px solid rgba(215, 25, 45, 0.65);
+  border-radius: 4px;
+  padding: 36px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(circle at center, rgba(35, 35, 35, 0.4) 0%, rgba(15, 15, 15, 0.8) 100%);
+}
+
+.ts-cover-vermilion-crests {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.ts-crest-line {
+  width: 44px;
+  height: 2px;
+  background-color: var(--accent-red, #D7192D);
+}
+
+.ts-crest-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-red, #D7192D);
+}
+
+.ts-cover-subhead {
+  display: block;
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #CCCCCC;
+  margin-bottom: 8px;
+}
+
+.ts-cover-main-title {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: clamp(2.3rem, 4.8vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+  line-height: 1.05;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.ts-cover-archive-label {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent-red, #D7192D);
+  margin: 0 0 24px;
+}
+
+.ts-cover-tap-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #E8E8E8;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.ts-tap-spark {
+  color: var(--accent-red, #D7192D);
+  font-size: 0.85rem;
+}
+
+.ts-book-cover:hover .ts-cover-tap-prompt {
+  background: rgba(215, 25, 45, 0.22);
+  border-color: var(--accent-red, #D7192D);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.ts-cover-spine-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.6), transparent);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================================================
+   3. OPEN BOOK STAGE
+   ========================================================================= */
+.ts-book-opened-stage {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  background-color: #F8F5EE;
+  border: 3px solid #111111;
+  border-radius: 6px;
+  box-shadow: 
+    0 16px 36px rgba(0, 0, 0, 0.2),
+    0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: visible; /* Allows bookmarks to emerge naturally */
+  display: flex;
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+  display: flex;
+}
+
+.ts-book-hardcover-backing {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ts-page-depth-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.15), transparent);
+}
+
+.ts-page-depth-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.15), transparent);
+}
+
+.ts-book-central-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 44px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 35%,
+    rgba(0, 0, 0, 0.22) 50%,
+    rgba(0, 0, 0, 0.08) 65%,
+    transparent 100%
+  );
+}
+
+.ts-spine-stitch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background-color: rgba(17, 17, 17, 0.35);
+}
+
+/* =========================================================================
+   PART 6 & 7: CUMULATIVE VERTICAL BOOKMARKS (ALL PERMANENTLY RED)
+   - Visited bookmarks stay on the LEFT.
+   - Unvisited bookmarks remain on the RIGHT.
+   - Backward navigation does NOT erase visited bookmarks.
+   - Zero overlap, precise text fit, permanently RED (#D7192D).
+   ========================================================================= */
+.ts-v-bookmarks-container {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  z-index: 14;
+}
+
+.ts-v-bookmarks-container.left-side {
+  left: 0;
+}
+
+.ts-v-bookmarks-container.right-side {
+  right: 0;
+}
+
+/* ALL BOOKMARKS PERMANENTLY RED */
+.ts-v-bookmark-tab {
+  position: absolute;
+  height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 3px 6px;
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--accent-red, #D7192D) !important;
+  color: #FFFFFF !important;
+  border: 2px solid #111111;
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.22s ease, width 0.2s ease;
+  overflow: hidden;
+}
+
+/* LEFT-SIDE TABS (Visited event bookmarks) */
+.ts-v-bookmark-tab.tab-left {
+  right: 100%;
+  width: 36px;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  box-shadow: -4px 3px 10px rgba(215, 25, 45, 0.35);
+}
+
+.ts-v-bookmark-tab.tab-left:hover {
+  width: 39px;
+  transform: translateX(-3px);
+  box-shadow: -6px 4px 14px rgba(215, 25, 45, 0.45);
+}
+
+.ts-v-bookmark-tab.tab-left.is-active {
+  width: 40px;
+  box-shadow: -5px 3px 14px rgba(215, 25, 45, 0.55);
+}
+
+/* RIGHT-SIDE TABS (Unvisited event bookmarks) */
+.ts-v-bookmark-tab.tab-right {
+  left: 100%;
+  width: 36px;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.ts-v-bookmark-tab.tab-right:hover {
+  width: 39px;
+  transform: translateX(3px);
+  box-shadow: 5px 4px 12px rgba(215, 25, 45, 0.4);
+}
+
+/* Bookmark typography: Guaranteed fit without cut-off */
+.ts-v-bookmark-accent {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  margin-bottom: 3px;
+  flex-shrink: 0;
+}
+
+.ts-v-bookmark-tab.is-active .ts-v-bookmark-accent {
+  background-color: #FFDF00; /* Subtle gold star indicator for active tab */
+  box-shadow: 0 0 4px #FFDF00;
+}
+
+.ts-v-bookmark-num {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+  line-height: 1;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.ts-v-bookmark-text {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.04em;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+  color: #FFFFFF;
+  overflow: visible;
+}
+
+/* Left-side tab reads top-to-bottom */
+.ts-v-bookmark-tab.tab-left .ts-v-bookmark-text {
+  transform: rotate(180deg);
+}
+
+/* =========================================================================
+   4. TWO-PAGE SPREAD (Desktop)
+   ========================================================================= */
+.ts-book-two-page-spread {
+  display: flex;
+  width: 100%;
+  min-height: 580px;
+}
+
+.ts-book-page {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 36px 52px;
+  background-color: #FAF6EE;
+  min-height: 580px;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.ts-book-page.page-left {
+  border-right: 1px solid rgba(17, 17, 17, 0.12);
+  padding-right: 44px;
+}
+
+.ts-book-page.page-right {
+  border-left: 1px solid rgba(17, 17, 17, 0.12);
+  padding-left: 44px;
+}
+
+.ts-page-inner-sheet {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* PRINTED SEQUENTIAL PAGE NUMBERING (PART 3) */
+.ts-page-number-printed {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #444444;
+  letter-spacing: 0.05em;
+  user-select: none;
+  pointer-events: none;
+  z-index: 8;
+  background: rgba(250, 246, 238, 0.85);
+  padding: 1px 8px;
+  border-radius: 2px;
+}
+
+/* =========================================================================
+   PART 8 & 9: WELCOME PAGES (CONTINUOUS COLLEGE ARTWORK)
+   - Left Page: Left half of continuous wide illustration. NO heading.
+   - Right Page: Right half of continuous wide illustration + Single WELCOME.
+   ========================================================================= */
+.ts-book-page.is-welcome-left-sheet,
+.ts-book-page.is-welcome-right-sheet {
+  padding: 0;
+  background-color: #F8F5EE;
+}
+
+.ts-page-welcome {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* DESKTOP CONTINUOUS SPREAD ALIGNMENT */
+.ts-welcome-left {
+  background-size: 200% 100%;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+}
+
+.ts-welcome-right {
+  background-size: 200% 100%;
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  align-items: center;
+}
+
+/* SINGLE WELCOME HEADING ON RIGHT PAGE ONLY (PART 8.3) */
+.ts-welcome-header-single {
+  margin-top: 36px;
+  z-index: 5;
+  text-align: center;
+}
+
+.ts-welcome-header-single .ts-welcome-word {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #111111;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1;
+  background: rgba(252, 243, 234, 0.90);
+  padding: 8px 24px;
+  border: 2px solid #111111;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #111111;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* MOBILE SINGLE WELCOME PAGE (CHANGE TWO) */
+.ts-book-page.is-welcome-mobile-sheet {
+  padding: 0;
+}
+
+.ts-welcome-mobile-single {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  padding: 18px 14px 24px;
+  background-color: #FAF6EE;
+  overflow: hidden;
+}
+
+.ts-welcome-mobile-artwork-wrap {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0 rgba(17, 17, 17, 0.2);
+  background-color: #F4EFE6;
+}
+
+.ts-welcome-mobile-img {
+  width: 100%;
+  height: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+
+/* =========================================================================
+   PART 5: EVENT INTRODUCTION PAGE
+   Event heading + ONE photo placeholder together on same page
+   ========================================================================= */
+.ts-page-event-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  min-height: 500px;
+  padding: 8px 12px 28px;
+}
+
+.ts-event-intro-header {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.ts-event-title-main {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #111111;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.ts-event-intro-photo-wrap {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-event-intro-photo-wrap .ts-book-photo-card {
+  width: 100%;
+  height: 380px;
+}
+
+/* =========================================================================
+   EVENT INTRODUCTION RIGHT PAGE: ONE LARGE IMAGE HOLDER (CHANGE FOUR)
+   ========================================================================= */
+.ts-layout-single-large {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 500px;
+  padding: 8px 12px 28px;
+  justify-content: center;
+}
+
+.ts-single-large-wrap {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-single-large-wrap .ts-book-photo-card.large-photo {
+  width: 100%;
+  height: 440px;
+}
+
+/* =========================================================================
+   PART 4: EVENT PHOTO PAGES (TWO VERTICALLY STACKED RECTANGULAR PHOTOS)
+   Every event photo page contains exactly TWO vertically stacked photos
+   ========================================================================= */
+.ts-layout-double-stack {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 500px;
+  padding: 6px 10px 28px;
+  justify-content: space-between;
+}
+
+.ts-double-stack-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.ts-double-stack-grid .ts-book-photo-card.stacked-photo {
+  width: 100%;
+  height: 220px;
+  flex: 1;
+}
+
+/* =========================================================================
+   6. PHOTO CARDS & PLACEHOLDERS
+   ========================================================================= */
+.ts-book-photo-card {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 2px solid #111111;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(17, 17, 17, 0.15);
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.18s ease;
+}
+
+.ts-book-photo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 var(--border-black, #111111);
+}
+
+.ts-photo-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F1ECE3;
+  overflow: hidden;
+}
+
+.ts-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Architectural Manga Placeholder */
+.ts-photo-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  background-color: #F5EFE6;
+  border: 1px dashed rgba(17, 17, 17, 0.3);
+}
+
+.ts-placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+  pointer-events: none;
+}
+
+.ts-corner-mark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #111111;
+  pointer-events: none;
+}
+
+.ts-corner-mark.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.ts-corner-mark.tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+.ts-corner-mark.bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+.ts-corner-mark.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+.ts-viewfinder-icon {
+  margin-bottom: 6px;
+}
+
+.ts-placeholder-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.ts-placeholder-badge {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--accent-red, #D7192D);
+  text-transform: uppercase;
+}
+
+.ts-placeholder-tag {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #111111;
+  text-transform: uppercase;
+  max-width: 220px;
+  line-height: 1.15;
+}
+
+.ts-placeholder-ratio {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: #777777;
+}
+
+/* =========================================================================
+   7. PAGE-TURN CONTROLS
+   ========================================================================= */
+.ts-book-nav-arrow {
+  position: absolute;
+  bottom: 18px;
+  width: 44px;
+  height: 48px;
+  background-color: #FFFFFF;
+  color: #111111;
+  border: 2px solid #111111;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  font-size: 1.8rem;
+  line-height: 1;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+
+.ts-book-nav-arrow.arrow-prev {
+  left: 18px;
+}
+
+.ts-book-nav-arrow.arrow-next {
+  right: 18px;
+}
+
+.ts-book-nav-arrow:hover:not(:disabled) {
+  background-color: var(--accent-red, #D7192D);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.ts-book-nav-arrow:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  box-shadow: 1px 1px 0 #111111;
+}
+
+/* 3D Turning Leaf Flip (Desktop Two-Page Spread & Mobile Single Page) */
+.ts-turning-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 9;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, box-shadow;
+}
+
+.ts-turning-leaf.turn-next {
+  right: 0;
+  transform-origin: left center;
+  animation: tsLeafTurnNext 0.78s cubic-bezier(0.38, 0.08, 0.18, 1) forwards;
+}
+
+.ts-turning-leaf.turn-prev {
+  left: 0;
+  transform-origin: right center;
+  animation: tsLeafTurnPrev 0.78s cubic-bezier(0.38, 0.08, 0.18, 1) forwards;
+}
+
+.ts-turning-leaf .ts-turning-leaf-face,
+.ts-turning-leaf-mobile .ts-turning-leaf-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.ts-turning-leaf .ts-turning-leaf-front {
+  transform: rotateY(0deg);
+}
+
+.ts-turning-leaf .ts-turning-leaf-back {
+  transform: rotateY(180deg);
+}
+
+/* Dynamic Paper Lighting & Spine Shading During Turn */
+.ts-turning-leaf-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+}
+
+.ts-turning-leaf.turn-next .ts-turning-leaf-front .ts-turning-leaf-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.16) 0%,
+    rgba(17, 17, 17, 0.05) 38%,
+    rgba(17, 17, 17, 0.11) 100%
+  );
+  animation: tsLeafShadeOut 0.78s cubic-bezier(0.38, 0.08, 0.18, 1) forwards;
+}
+
+.ts-turning-leaf.turn-next .ts-turning-leaf-back .ts-turning-leaf-shade {
+  background: linear-gradient(
+    270deg,
+    rgba(17, 17, 17, 0.16) 0%,
+    rgba(17, 17, 17, 0.05) 38%,
+    rgba(17, 17, 17, 0.11) 100%
+  );
+  animation: tsLeafShadeIn 0.78s cubic-bezier(0.38, 0.08, 0.18, 1) forwards;
+}
+
+.ts-turning-leaf.turn-prev .ts-turning-leaf-front .ts-turning-leaf-shade {
+  background: linear-gradient(
+    270deg,
+    rgba(17, 17, 17, 0.16) 0%,
+    rgba(17, 17, 17, 0.05) 38%,
+    rgba(17, 17, 17, 0.11) 100%
+  );
+  animation: tsLeafShadeOut 0.78s cubic-bezier(0.38, 0.08, 0.18, 1) forwards;
+}
+
+.ts-turning-leaf.turn-prev .ts-turning-leaf-back .ts-turning-leaf-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.16) 0%,
+    rgba(17, 17, 17, 0.05) 38%,
+    rgba(17, 17, 17, 0.11) 100%
+  );
+  animation: tsLeafShadeIn 0.78s cubic-bezier(0.38, 0.08, 0.18, 1) forwards;
+}
+
+/* Soft Under-Page Cast Shadow on Base Pages */
+.ts-book-two-page-spread.is-turning-next .ts-book-page.page-right::after,
+.ts-book-two-page-spread.is-turning-prev .ts-book-page.page-left::after,
+.ts-book-two-page-spread.is-turning-next .ts-book-page.page-left::after,
+.ts-book-two-page-spread.is-turning-prev .ts-book-page.page-right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.ts-book-two-page-spread.is-turning-next .ts-book-page.page-right::after {
+  background: linear-gradient(90deg, rgba(17, 17, 17, 0.2) 0%, rgba(17, 17, 17, 0.06) 40%, transparent 80%);
+  animation: tsUnderShadowReveal 0.78s cubic-bezier(0.38, 0.08, 0.18, 1) forwards;
+}
+
+.ts-book-two-page-spread.is-turning-next .ts-book-page.page-left::after {
+  background: linear-gradient(270deg, rgba(17, 17, 17, 0.18) 0%, rgba(17, 17, 17, 0.05) 45%, transparent 85%);
+  animation: tsUnderShadowCover 0.78s cubic-bezier(0.38, 0.08, 0.18, 1) forwards;
+}
+
+.ts-book-two-page-spread.is-turning-prev .ts-book-page.page-left::after {
+  background: linear-gradient(270deg, rgba(17, 17, 17, 0.2) 0%, rgba(17, 17, 17, 0.06) 40%, transparent 80%);
+  animation: tsUnderShadowReveal 0.78s cubic-bezier(0.38, 0.08, 0.18, 1) forwards;
+}
+
+.ts-book-two-page-spread.is-turning-prev .ts-book-page.page-right::after {
+  background: linear-gradient(90deg, rgba(17, 17, 17, 0.18) 0%, rgba(17, 17, 17, 0.05) 45%, transparent 85%);
+  animation: tsUnderShadowCover 0.78s cubic-bezier(0.38, 0.08, 0.18, 1) forwards;
+}
+
+@keyframes tsLeafTurnNext {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: 0 0 0 rgba(17, 17, 17, 0);
+  }
+  25% {
+    box-shadow: -8px 10px 26px rgba(17, 17, 17, 0.18);
+  }
+  50% {
+    box-shadow: -14px 14px 36px rgba(17, 17, 17, 0.24);
+  }
+  75% {
+    box-shadow: 8px 10px 26px rgba(17, 17, 17, 0.18);
+  }
+  100% {
+    transform: rotateY(-180deg);
+    box-shadow: 0 0 0 rgba(17, 17, 17, 0);
+  }
+}
+
+@keyframes tsLeafTurnPrev {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: 0 0 0 rgba(17, 17, 17, 0);
+  }
+  25% {
+    box-shadow: 8px 10px 26px rgba(17, 17, 17, 0.18);
+  }
+  50% {
+    box-shadow: 14px 14px 36px rgba(17, 17, 17, 0.24);
+  }
+  75% {
+    box-shadow: -8px 10px 26px rgba(17, 17, 17, 0.18);
+  }
+  100% {
+    transform: rotateY(180deg);
+    box-shadow: 0 0 0 rgba(17, 17, 17, 0);
+  }
+}
+
+@keyframes tsLeafShadeOut {
+  0% { opacity: 0; }
+  48% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes tsLeafShadeIn {
+  0% { opacity: 1; }
+  48% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+@keyframes tsUnderShadowReveal {
+  0% { opacity: 1; }
+  45% { opacity: 0.65; }
+  100% { opacity: 0; }
+}
+
+@keyframes tsUnderShadowCover {
+  0% { opacity: 0; }
+  55% { opacity: 0.35; }
+  100% { opacity: 0.85; }
+}
+
+/* Mobile Single-Page Smooth 3D Page Turn */
+.ts-turning-leaf-mobile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity, box-shadow;
+}
+
+.ts-turning-leaf-mobile.turn-next {
+  animation: tsMobileTurnNext 0.72s cubic-bezier(0.36, 0.08, 0.2, 1) forwards;
+}
+
+.ts-turning-leaf-mobile.turn-next .ts-turning-leaf-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.16) 0%,
+    rgba(17, 17, 17, 0.04) 40%,
+    rgba(17, 17, 17, 0.1) 100%
+  );
+  animation: tsLeafShadeOut 0.72s cubic-bezier(0.36, 0.08, 0.2, 1) forwards;
+}
+
+.ts-turning-leaf-mobile.turn-prev {
+  animation: tsMobileTurnPrev 0.72s cubic-bezier(0.36, 0.08, 0.2, 1) forwards;
+}
+
+.ts-turning-leaf-mobile.turn-prev .ts-turning-leaf-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.16) 0%,
+    rgba(17, 17, 17, 0.04) 40%,
+    rgba(17, 17, 17, 0.1) 100%
+  );
+  animation: tsLeafShadeIn 0.72s cubic-bezier(0.36, 0.08, 0.2, 1) forwards;
+}
+
+.ts-book-single-page-mobile.is-turning-next .page-mobile-single::after,
+.ts-book-single-page-mobile.is-turning-prev .page-mobile-single::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.ts-book-single-page-mobile.is-turning-next .page-mobile-single::after {
+  background: linear-gradient(90deg, rgba(17, 17, 17, 0.2) 0%, rgba(17, 17, 17, 0.05) 45%, transparent 85%);
+  animation: tsUnderShadowReveal 0.72s cubic-bezier(0.36, 0.08, 0.2, 1) forwards;
+}
+
+.ts-book-single-page-mobile.is-turning-prev .page-mobile-single::after {
+  background: linear-gradient(90deg, rgba(17, 17, 17, 0.18) 0%, rgba(17, 17, 17, 0.04) 45%, transparent 85%);
+  animation: tsUnderShadowCover 0.72s cubic-bezier(0.36, 0.08, 0.2, 1) forwards;
+}
+
+@keyframes tsMobileTurnNext {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(17, 17, 17, 0);
+  }
+  45% {
+    opacity: 0.96;
+    box-shadow: -10px 10px 28px rgba(17, 17, 17, 0.22);
+  }
+  100% {
+    transform: rotateY(-102deg);
+    opacity: 0;
+    box-shadow: -4px 4px 12px rgba(17, 17, 17, 0.05);
+  }
+}
+
+@keyframes tsMobileTurnPrev {
+  0% {
+    transform: rotateY(-102deg);
+    opacity: 0;
+    box-shadow: -4px 4px 12px rgba(17, 17, 17, 0.05);
+  }
+  35% {
+    opacity: 0.96;
+    box-shadow: -10px 10px 28px rgba(17, 17, 17, 0.22);
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(17, 17, 17, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-turning-leaf,
+  .ts-turning-leaf-mobile,
+  .ts-turning-leaf-shade,
+  .ts-book-two-page-spread::after,
+  .ts-book-page::after {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================================
+   PART 10: VIEWPORT-STABLE FULLSCREEN PORTAL LIGHTBOX
+   ========================================================================= */
+.ts-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  background-color: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: tsFadeIn 0.2s ease-out;
+  touch-action: none;
+  overflow: hidden;
+}
+
+@keyframes tsFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Close (X) button permanently pinned to viewport top-right */
+.ts-lightbox-close-btn {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background-color: #FFFFFF;
+  color: #111111;
+  border: 2px solid #111111;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--accent-red, #D7192D);
+  font-size: 1.6rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100000;
+  transition: all 0.16s ease;
+}
+
+.ts-lightbox-close-btn:hover {
+  background-color: var(--accent-red, #D7192D);
+  color: #FFFFFF;
+  box-shadow: 4px 4px 0 #FFFFFF;
+  transform: scale(1.06);
+}
+
+.ts-lightbox-modal-card {
+  position: relative;
+  max-width: 900px;
+  max-height: 85vh;
+  width: 100%;
+  background-color: #1A1A1A;
+  border: 3px solid #FFFFFF;
+  border-radius: 4px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+}
+
+.ts-lightbox-img-box {
+  width: 100%;
+  max-height: 72vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0E0E0E;
+  overflow: hidden;
+}
+
+.ts-lightbox-image {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  display: block;
+}
+
+.ts-lightbox-placeholder {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #161616;
+}
+
+.ts-lightbox-placeholder .ts-placeholder-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+}
+
+.ts-lightbox-symbol {
+  margin-bottom: 20px;
+}
+
+.ts-lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 580px;
+}
+
+.ts-lightbox-badge {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--accent-red, #D7192D);
+  text-transform: uppercase;
+}
+
+.ts-lightbox-title {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 900;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.ts-lightbox-desc {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  color: #BBBBBB;
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+.ts-lightbox-caption-bar {
+  padding: 14px 20px;
+  background-color: #111111;
+  border-top: 1px solid #333333;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ts-lightbox-caption-title {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+}
+
+.ts-lightbox-caption-text {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.85rem;
+  color: #AAAAAA;
+  line-height: 1.4;
+}
+
+/* =========================================================================
+   11. MOBILE RESPONSIVE PREVIEW
+   ========================================================================= */
+@media (max-width: 768px) {
+  .ts-gallery-book-section {
+    padding: 44px 0 52px;
+  }
+
+  /* Preserve existing mobile heading positioning */
+  .ts-gallery-heading-container.ts-container {
+    padding: 0 20px;
+  }
+
+  .ts-gallery-main-wrapper {
+    padding: 0 28px;
+  }
+
+  .ts-book-cover {
+    min-height: 360px;
+    padding: 24px 16px;
+  }
+
+  .ts-cover-emboss-frame {
+    padding: 28px 16px;
+  }
+
+  .ts-cover-main-title {
+    font-size: 2.1rem;
+  }
+
+  .ts-cover-tap-prompt {
+    font-size: 0.85rem;
+    padding: 5px 14px;
+  }
+
+  .ts-book-opened-stage {
+    min-height: 480px;
+  }
+
+  .ts-book-central-spine {
+    display: none;
+  }
+
+  /* Responsive vertical bookmarks on mobile: proportionate, compact sizing */
+  .ts-v-bookmark-tab {
+    height: 66px;
+    padding: 5px 1px;
+    border-width: 1.5px;
+  }
+
+  .ts-v-bookmark-tab.tab-left {
+    width: 22px;
+    border-radius: 4px 0 0 4px;
+    box-shadow: -2px 2px 6px rgba(215, 25, 45, 0.3);
+  }
+
+  .ts-v-bookmark-tab.tab-left:hover,
+  .ts-v-bookmark-tab.tab-left.is-active {
+    width: 24px;
+    transform: translateX(-1px);
+    box-shadow: -3px 2px 8px rgba(215, 25, 45, 0.45);
+  }
+
+  .ts-v-bookmark-tab.tab-right {
+    width: 22px;
+    border-radius: 0 4px 4px 0;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.22);
+  }
+
+  .ts-v-bookmark-tab.tab-right:hover,
+  .ts-v-bookmark-tab.tab-right.is-active {
+    width: 24px;
+    transform: translateX(1px);
+    box-shadow: 3px 2px 8px rgba(215, 25, 45, 0.4);
+  }
+
+  .ts-v-bookmark-accent {
+    width: 3px;
+    height: 3px;
+    margin-bottom: 2px;
+  }
+
+  .ts-v-bookmark-num {
+    font-size: 0.52rem;
+    margin-bottom: 2px;
+  }
+
+  .ts-v-bookmark-text {
+    font-size: 0.49rem;
+    letter-spacing: 0.02em;
+  }
+
+  .ts-book-single-page-mobile {
+    width: 100%;
+    min-height: 480px;
+    display: flex;
+  }
+
+  .ts-book-page.page-mobile-single {
+    width: 100%;
+    padding: 24px 16px 48px;
+    min-height: 480px;
+  }
+
+  /* Single mobile welcome page (CHANGE TWO) */
+  .ts-welcome-mobile-single {
+    min-height: 460px;
+    padding: 14px 10px 18px;
+  }
+
+  .ts-welcome-header-single {
+    margin-top: 8px;
+  }
+
+  .ts-welcome-header-single .ts-welcome-word {
+    font-size: 1.55rem;
+    padding: 5px 18px;
+  }
+
+  .ts-welcome-mobile-artwork-wrap {
+    margin-top: 12px;
+    max-height: 380px;
+  }
+
+  .ts-welcome-mobile-img {
+    max-height: 380px;
+  }
+
+  /* Event introduction page on mobile */
+  .ts-page-event-intro {
+    min-height: 420px;
+    padding: 10px 8px 24px;
+  }
+
+  .ts-event-intro-header {
+    margin-bottom: 8px;
+  }
+
+  .ts-event-title-main {
+    font-size: 1.6rem;
+  }
+
+  .ts-event-intro-photo-wrap .ts-book-photo-card {
+    height: 290px;
+  }
+
+  /* Event introduction right page: one large photo on mobile (CHANGE FOUR) */
+  .ts-layout-single-large {
+    min-height: 420px;
+    padding: 10px 8px 24px;
+  }
+
+  .ts-single-large-wrap .ts-book-photo-card.large-photo {
+    height: 320px;
+  }
+
+  /* Two vertically stacked rectangular photos on mobile */
+  .ts-layout-double-stack {
+    min-height: 360px;
+    padding: 6px 6px 24px;
+  }
+
+  .ts-double-stack-grid {
+    gap: 10px;
+  }
+
+  .ts-double-stack-grid .ts-book-photo-card.stacked-photo {
+    height: 180px;
+  }
+
+  .ts-book-nav-arrow {
+    width: 38px;
+    height: 42px;
+    font-size: 1.6rem;
+    bottom: 12px;
+  }
+
+  .ts-book-nav-arrow.arrow-prev {
+    left: 12px;
+  }
+
+  .ts-book-nav-arrow.arrow-next {
+    right: 12px;
+  }
+
+  .ts-lightbox-close-btn {
+    top: 16px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    font-size: 1.4rem;
+  }
+
+  .ts-lightbox-modal-card {
+    max-height: 88vh;
+  }
+}
+
+/* =========================================================================
+   12. DESKTOP-ONLY JAPANESE SHRINE ARCHITECTURAL ENVIRONMENT
+   - Strictly scoped to @media (min-width: 769px).
+   - Provides a recessed sanctuary alcove around the Memory Book with
+     clear breathing space (never touching or overlapping the album/bookmarks).
+   ========================================================================= */
+@media (min-width: 769px) {
+  .ts-shrine-sanctuary {
+    position: relative;
+    width: 100%;
+    padding: 24px 0 18px;
+    background: linear-gradient(
+      180deg,
+      rgba(241, 229, 218, 0.35) 0%,
+      rgba(252, 243, 234, 0.72) 50%,
+      rgba(232, 214, 194, 0.48) 100%
+    );
+    border-top: 2px solid rgba(17, 17, 17, 0.14);
+    border-bottom: 2px solid rgba(17, 17, 17, 0.14);
+    overflow: hidden;
+  }
+
+  .ts-shrine-sanctuary .ts-gallery-main-wrapper {
+    position: relative;
+    z-index: 3;
+  }
+
+  /* -----------------------------------------------------------------------
+     Overhead Shrine Lintel (Kasagi Cap & Nuki Crossbeam)
+     ----------------------------------------------------------------------- */
+  .ts-shrine-lintel {
+    position: relative;
+    z-index: 2;
+    max-width: 1320px;
+    margin: 0 auto 28px;
+    padding: 0 24px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .ts-shrine-kasagi {
+    width: 100%;
+    height: 11px;
+    background: linear-gradient(180deg, #3A2A1E 0%, #241911 100%);
+    border: 2px solid #111111;
+    border-bottom: 3px solid var(--accent-red, #D7192D);
+    border-radius: 3px 3px 0 0;
+    box-shadow: 0 3px 0 rgba(17, 17, 17, 0.16);
+  }
+
+  .ts-shrine-nuki {
+    position: relative;
+    width: calc(100% - 28px);
+    height: 30px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #D5BC9D 0%, #B89976 100%);
+    border: 2px solid #111111;
+    border-top: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 12px rgba(17, 17, 17, 0.12);
+  }
+
+  .ts-shrine-kanagu {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    width: 14px;
+    background-color: var(--accent-red, #D7192D);
+    border: 1.5px solid #111111;
+  }
+
+  .ts-shrine-kanagu.left {
+    left: 16px;
+  }
+
+  .ts-shrine-kanagu.right {
+    right: 16px;
+  }
+
+  .ts-shrine-plaque {
+    padding: 2px 18px;
+    background-color: #171512;
+    color: #FCF3EA;
+    border: 1.5px solid var(--mustard, #C68A26);
+    font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  /* -----------------------------------------------------------------------
+     Flanking Left & Right Shrine Wings
+     Positioned strictly outside the album + bookmark clearance zone (608px from center)
+     ----------------------------------------------------------------------- */
+  .ts-shrine-wing {
+    position: absolute;
+    top: 64px;
+    bottom: 34px;
+    width: max(0px, calc(50% - 608px));
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  .ts-shrine-wing-left {
+    left: 0;
+  }
+
+  .ts-shrine-wing-right {
+    right: 0;
+  }
+
+  /* Outermost Sakura Tree Scenery Zone (Replaces previous grid-lined lattice) */
+  .ts-shrine-sakura-zone {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    background: linear-gradient(
+      180deg,
+      #FCF3EA 0%,
+      #F9ECE8 55%,
+      #F1E5DA 100%
+    );
+    overflow: hidden;
+  }
+
+  .ts-shrine-wing-left .ts-shrine-sakura-zone {
+    left: 0;
+    right: 44px;
+  }
+
+  .ts-shrine-wing-right .ts-shrine-sakura-zone {
+    left: 44px;
+    right: 0;
+  }
+
+  .ts-sakura-tree-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    mix-blend-mode: multiply;
+    display: block;
+  }
+
+  /* Vertical Wooden Hashira Pillar */
+  .ts-shrine-pillar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ts-shrine-wing-left .ts-shrine-pillar {
+    right: 0;
+  }
+
+  .ts-shrine-wing-right .ts-shrine-pillar {
+    left: 0;
+  }
+
+  .ts-pillar-cap {
+    width: 52px;
+    height: 12px;
+    background-color: #2B1F16;
+    border: 2px solid #111111;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .ts-pillar-collar {
+    width: 46px;
+    height: 10px;
+    background-color: var(--accent-red, #D7192D);
+    border: 2px solid #111111;
+    flex-shrink: 0;
+  }
+
+  .ts-pillar-shaft {
+    width: 38px;
+    flex: 1;
+    background: linear-gradient(
+      90deg,
+      #9E7B56 0%,
+      #C9AD8D 35%,
+      #B5936F 75%,
+      #7D5E3F 100%
+    );
+    border-left: 2px solid #111111;
+    border-right: 2px solid #111111;
+    box-shadow: inset 0 0 10px rgba(17, 17, 17, 0.14);
+  }
+
+  .ts-pillar-base {
+    width: 54px;
+    height: 16px;
+    background: linear-gradient(180deg, #4A443E 0%, #26221F 100%);
+    border: 2px solid #111111;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Hanging Paper Chōchin Lantern with Warm Yellow Illumination */
+  .ts-shrine-lantern {
+    position: absolute;
+    top: 14px;
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .ts-shrine-wing-left .ts-shrine-lantern {
+    right: 62px;
+  }
+
+  .ts-shrine-wing-right .ts-shrine-lantern {
+    left: 62px;
+  }
+
+  .ts-lantern-glow {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    transform: translateX(-50%);
+    background: radial-gradient(
+      circle,
+      rgba(255, 223, 0, 0.34) 0%,
+      rgba(198, 138, 38, 0.14) 45%,
+      transparent 72%
+    );
+    pointer-events: none;
+  }
+
+  .ts-lantern-cord {
+    width: 2px;
+    height: 22px;
+    background-color: #111111;
+  }
+
+  .ts-lantern-cap,
+  .ts-lantern-base {
+    width: 22px;
+    height: 6px;
+    background-color: #171512;
+    border: 1.5px solid #111111;
+    border-radius: 2px;
+  }
+
+  .ts-lantern-body {
+    position: relative;
+    width: 34px;
+    height: 52px;
+    background: linear-gradient(
+      90deg,
+      #F2B738 0%,
+      #FFE885 45%,
+      #F2B738 100%
+    );
+    border: 2px solid #111111;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 18px rgba(245, 196, 81, 0.45);
+  }
+
+  .ts-lantern-rib {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    height: 1px;
+    background-color: rgba(17, 17, 17, 0.25);
+  }
+
+  .ts-lantern-rib:first-child {
+    top: 14px;
+  }
+
+  .ts-lantern-rib:nth-child(2) {
+    bottom: 14px;
+  }
+
+  .ts-lantern-kanji {
+    font-family: var(--font-jp, 'Noto Sans JP', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: var(--accent-red, #D7192D);
+    line-height: 1;
+  }
+
+  .ts-lantern-tassel {
+    width: 4px;
+    height: 14px;
+    background-color: var(--accent-red, #D7192D);
+    border: 1px solid #111111;
+    border-top: none;
+    border-radius: 0 0 2px 2px;
+  }
+
+  /* Hide hanging lanterns on narrower desktop widths where wing < 110px */
+  @media (max-width: 1430px) {
+    .ts-shrine-lantern {
+      display: none;
+    }
+  }
+
+  /* -----------------------------------------------------------------------
+     Lower Sanctuary Resting Platform (Shikii / Engawa)
+     ----------------------------------------------------------------------- */
+  .ts-shrine-platform {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .ts-platform-top {
+    width: 100%;
+    height: 12px;
+    background: linear-gradient(180deg, #C9AD8D 0%, #A98A67 100%);
+    border: 2px solid #111111;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .ts-platform-beam {
+    width: calc(100% - 24px);
+    height: 9px;
+    margin: 0 auto;
+    background-color: #7D5E3F;
+    border: 2px solid #111111;
+    border-top: none;
+    border-bottom: 2px solid var(--accent-red, #D7192D);
+  }
+
+  .ts-platform-shadow {
+    width: calc(100% - 40px);
+    height: 10px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0.14) 0%, transparent 100%);
+  }
+}
+
+@media (max-width: 480px) {
+  .ts-gallery-book-section {
+    padding: 36px 0 44px;
+  }
+  .ts-gallery-heading-container.ts-container {
+    padding: 0 16px;
+  }
+}
+
+/* Mobile Horizontal Chapter Tabs (replaces congested vertical side tabs) */
+@media (max-width: 768px) {
+  .ts-gallery-main-wrapper {
+    padding: 0 20px;
+  }
+
+  .ts-mobile-book-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .ts-mobile-book-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1 1 calc(33.333% - 6px);
+    min-width: 88px;
+    min-height: 34px;
+    padding: 5px 6px;
+    background: #FFFFFF;
+    border: 1.5px solid #111111;
+    border-radius: 3px;
+    box-shadow: 2px 2px 0 #111111;
+    color: #111111;
+    font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .ts-mobile-book-tab .ts-mbt-num {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--accent-red, #D7192D);
+  }
+
+  .ts-mobile-book-tab .ts-mbt-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ts-mobile-book-tab.is-active {
+    background: var(--accent-red, #D7192D);
+    color: #FFFFFF;
+    box-shadow: 3px 3px 0 #111111;
+    transform: translateY(-1px);
+  }
+
+  .ts-mobile-book-tab.is-active .ts-mbt-num {
+    color: #FCF3EA;
+  }
+}
+
+@media (max-width: 480px) {
+  .ts-gallery-main-wrapper {
+    padding: 0 16px;
+  }
+  .ts-mobile-book-tabs {
+    gap: 5px;
+  }
+  .ts-mobile-book-tab {
+    min-height: 32px;
+    padding: 4px 4px;
+    gap: 3px;
+  }
+  .ts-mobile-book-tab .ts-mbt-title {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .ts-layout-double-stack {
+    min-height: 440px;
+  }
+}
+
+/* =========================================================================
+   13. UNIFIED EVENT ENTRY PAGE (TITLE + SUBTITLE + 2 ALIGNED PHOTOS)
+   ========================================================================= */
+.ts-page-event-entry {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 500px;
+  padding: 2px 6px 24px;
+}
+
+.ts-entry-header {
+  flex-shrink: 0;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid rgba(17, 17, 17, 0.16);
+}
+
+.ts-entry-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.ts-entry-category-badge {
+  display: inline-block;
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-red, #D7192D);
+}
+
+.ts-entry-title {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: clamp(1.22rem, 1.85vw, 1.48rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0 0 3px;
+}
+
+.ts-entry-subtitle {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.80rem;
+  line-height: 1.35;
+  color: #444444;
+  margin: 0;
+}
+
+.ts-entry-photos-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-height: 0;
+}
+
+.ts-entry-photos-grid .ts-book-photo-card.entry-photo {
+  width: 100%;
+  height: 196px;
+  flex: 1 1 0;
+}
+
+@media (max-width: 768px) {
+  .ts-page-event-entry {
+    min-height: 430px;
+    padding: 0 2px 20px;
+  }
+
+  .ts-entry-header {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+  }
+
+  .ts-entry-title {
+    font-size: 1.25rem;
+  }
+
+  .ts-entry-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .ts-entry-photos-grid {
+    gap: 10px;
+  }
+
+  .ts-entry-photos-grid .ts-book-photo-card.entry-photo {
+    height: 168px;
+  }
+}
+
+.ts-page-book-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 500px;
+  padding: 20px;
+}
+
+.ts-book-end-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 22px;
+  background-color: #FCF3EA;
+  border: 2px solid #111111;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #111111;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ts-book-end-badge {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-red, #D7192D);
+  text-transform: uppercase;
+}
+
+.ts-book-end-title {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #111111;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.ts-book-end-desc {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #444444;
+  margin: 0 0 6px;
+}
+
+.ts-book-end-btn {
+  padding: 8px 18px;
+  background-color: var(--accent-red, #D7192D);
+  color: #FFFFFF;
+  border: 2px solid #111111;
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 #111111;
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ts-book-end-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #111111;
+}
+
+@media (max-width: 768px) {
+  .ts-book-opened-stage:has(.ts-mobile-bookmark-rail) { padding-right: 28px; }
+  .ts-mobile-bookmark-rail { position: absolute; top: 12px; right: 2px; width: 25px; display: flex; flex-direction: column; gap: 4px; z-index: 8; }
+  .ts-mobile-bookmark-rail button { width: 100%; min-height: 30px; padding: 3px 1px; border: 1px solid #24191a; border-radius: 0 4px 4px 0; background: #f6efe6; color: #24191a; font: 700 10px var(--font-mono, monospace); cursor: pointer; }
+  .ts-mobile-bookmark-rail button.is-active { background: #c81e2b; color: white; }
+}
+
+@media (max-width: 768px) {
+  .ts-book-opened-stage:has(.ts-mobile-bookmark-rail) { padding-right: 30px; }
+  .ts-mobile-bookmark-rail { width: 27px; right: 1px; gap: 5px; }
+  .ts-mobile-bookmark-rail button { min-height: 58px; padding: 4px 2px; background: #c81e2b; color: #fff; border: 1px solid #24191a; border-radius: 0 4px 4px 0; box-shadow: 1px 2px 0 #24191a; }
+  .ts-mobile-bookmark-rail button span { writing-mode: vertical-rl; text-orientation: mixed; font: 800 9px/1 var(--font-condensed, sans-serif); text-transform: uppercase; }
+  .ts-mobile-bookmark-rail button.is-active { background: #8f1020; }
+}
+
+.ts-entry-photos-grid > :nth-child(3):last-child { grid-column: 1 / -1; }
