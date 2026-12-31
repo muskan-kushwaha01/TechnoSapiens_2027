@@ -1,51 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import MangaRobotHero from './MangaRobotHero';
-import { EVENT_META } from '../data/eventData';
-
-const PRIZE_AMOUNT = Number(EVENT_META.totalPrizePool.replace(/\D/g, ''));
-const prizeFormatter = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
-
-function PrizeAmount({ isReady }) {
-  const [amount, setAmount] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? PRIZE_AMOUNT
-      : Math.min(20000, PRIZE_AMOUNT)
-  );
-
-  useEffect(() => {
-    if (!isReady) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const frame = requestAnimationFrame(() => setAmount(PRIZE_AMOUNT));
-      return () => cancelAnimationFrame(frame);
-    }
-
-    let frame;
-    const startDelay = window.setTimeout(() => {
-      let started;
-      const tick = (time) => {
-        if (started === undefined) started = time;
-        const progress = Math.min((time - started) / 1700, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const start = Math.min(20000, PRIZE_AMOUNT);
-        setAmount(Math.round(start + (PRIZE_AMOUNT - start) * eased));
-        if (progress < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    }, 1750);
-
-    return () => {
-      window.clearTimeout(startDelay);
-      if (frame !== undefined) cancelAnimationFrame(frame);
-    };
-  }, [isReady]);
-
-  return (
-    <strong className="hero-prize-amount">
-      <span className="countdown-sr-only">₹{prizeFormatter.format(PRIZE_AMOUNT)}</span>
-      <span aria-hidden="true">₹{prizeFormatter.format(amount)}</span>
-    </strong>
-  );
-}
 
 export default function HeroSection({ isReady = true, onOpenRegister, onExploreEvents }) {
   const handleScrollToEvents = () => {
@@ -101,7 +55,9 @@ export default function HeroSection({ isReady = true, onOpenRegister, onExploreE
               </span>
               <div className="hero-prize-copy">
                 <span className="hero-prize-label">TOTAL PRIZE POOL</span>
-                <PrizeAmount isReady={isReady} />
+                <strong className="hero-prize-amount hero-prize-unannounced">
+                  TO BE ANNOUNCED
+                </strong>
               </div>
             </div>
 

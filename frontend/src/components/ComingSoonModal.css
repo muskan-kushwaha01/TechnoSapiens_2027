@@ -146,41 +146,6 @@
   mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.9) 100%);
 }
 
-/* Technical Corner Crop Marks */
-.ts-cs-corner {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: #111111;
-  border-style: solid;
-  pointer-events: none;
-  opacity: 0.45;
-}
-
-.ts-cs-corner--tl {
-  top: 12px;
-  left: 12px;
-  border-width: 2.5px 0 0 2.5px;
-}
-
-.ts-cs-corner--tr {
-  top: 12px;
-  right: 12px;
-  border-width: 2.5px 2.5px 0 0;
-}
-
-.ts-cs-corner--bl {
-  bottom: 12px;
-  left: 12px;
-  border-width: 0 0 2.5px 2.5px;
-}
-
-.ts-cs-corner--br {
-  bottom: 12px;
-  right: 12px;
-  border-width: 0 2.5px 2.5px 0;
-}
-
 /* Animated Clock Emblem */
 .ts-coming-soon-icon-wrap {
   position: relative;

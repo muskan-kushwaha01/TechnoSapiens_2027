@@ -104,12 +104,6 @@ export default function ComingSoonModal({ isOpen, onClose }) {
           {/* Technical Grid & Halftone Backdrop */}
           <div className="ts-coming-soon-bg-pattern" aria-hidden="true" />
 
-          {/* Corner Crop Marks */}
-          <span className="ts-cs-corner ts-cs-corner--tl" aria-hidden="true" />
-          <span className="ts-cs-corner ts-cs-corner--tr" aria-hidden="true" />
-          <span className="ts-cs-corner ts-cs-corner--bl" aria-hidden="true" />
-          <span className="ts-cs-corner ts-cs-corner--br" aria-hidden="true" />
-
           {/* Animated Manga Clock Emblem */}
           <div className="ts-coming-soon-icon-wrap" aria-hidden="true">
             <span className="ts-icon-spark ts-icon-spark--1" />

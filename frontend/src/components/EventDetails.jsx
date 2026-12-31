@@ -32,7 +32,7 @@ export default function EventDetails() {
               EVENTS <span className="ts-title-red">REVEALING SOON</span>
             </h3>
             <p className="se-coming-soon-copy">
-              From coding challenges and emerging technology showcases to creative competitions, tech-based challenges, and gaming tournaments, TechnoSapiens 2027 brings together innovation, creativity, and competition under one roof. The excitement is just getting started!
+              TechnoSapiens 2027 brings coding, emerging tech, creative challenges, and gaming together under one roof.
             </p>
           </div>
         </div>

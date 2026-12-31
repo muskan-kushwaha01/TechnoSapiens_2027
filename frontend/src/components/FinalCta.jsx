@@ -18,7 +18,7 @@ export default function FinalCta({ onOpenRegister }) {
             </h2>
 
             <p className="ts-editorial-lead-desc ts-cta-description">
-              Two days of hackathons, autonomous robotics, speed coding, Web3 security, and design craft at IITM Campus. Entry is 100% free for all students.
+              Join two days of technology, creativity, competitions, and innovation at IITM Campus. 
             </p>
 
             <div className="ts-cta-meta-chips">

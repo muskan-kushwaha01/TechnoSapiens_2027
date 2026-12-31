@@ -37,13 +37,13 @@ export default function Footer({ onNavigate, onOpenLegal }) {
             </div>
 
             <p className="ts-footer-desc">
-              The annual national technology festival by the AIEC at {EVENT_META.institution} — {EVENT_META.dates}.
+              The annual national technology fest by the AIEC at {EVENT_META.institution} — {EVENT_META.dates}.
             </p>
 
             <div className="ts-footer-icon-row">
               <a
                 className="ts-footer-circle-icon"
-                href="https://www.instagram.com/ai_ec_iitm"
+                href="https://www.instagram.com/technosapiens.iitm/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="AIEC IITM Instagram"
@@ -108,23 +108,7 @@ export default function Footer({ onNavigate, onOpenLegal }) {
                 <a href="mailto:Contactaieciitm@gmail.com">Contactaieciitm@gmail.com</a>
               </div>
 
-              <div className="ts-footer-contact-item">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                <span>
-                  Falak Ali (President): <a href="tel:+918527988652">+91 85279 88652</a>
-                </span>
-              </div>
-
-              <div className="ts-footer-contact-item">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                <span>
-                  Tanish Galhotra (Vice-President): <a href="tel:+918882069089">+91 88820 69089</a>
-                </span>
-              </div>
+              
             </address>
 
             <div className="ts-footer-sleek-map">

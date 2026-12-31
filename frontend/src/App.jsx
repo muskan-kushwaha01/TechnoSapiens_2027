@@ -10,6 +10,7 @@ import EventModal from './components/EventModal';
 import Schedule from './components/Schedule';
 import GalleryBook from './components/GalleryBook';
 import SponsorsSection from './components/SponsorsSection';
+import CommunitySection from './components/CommunitySection';
 import FaqSection from './components/FaqSection';
 import FinalCta from './components/FinalCta';
 import ParticipantRegistration from './components/participant/ParticipantRegistration';
@@ -39,7 +40,8 @@ export default function App() {
   const [cartItems, setCartItems] = useState(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -342,16 +344,19 @@ export default function App() {
               {/* Section 06: Schedule */}
               <Schedule />
 
-              {/* Section 07: Memory Book Gallery */}
+              {/* Section 07: Community */}
+              <CommunitySection />
+
+              {/* Section 08: Memory Book Gallery */}
               <GalleryBook />
 
-              {/* Section 08: Sponsors */}
+              {/* Section 09: Sponsors */}
               <SponsorsSection />
 
-              {/* Section 09: FAQ */}
+              {/* Section 10: FAQ */}
               <FaqSection />
 
-              {/* Section 10: Final CTA */}
+              {/* Section 11: Final CTA */}
               <FinalCta
                 onOpenRegister={() => handleOpenRegister(null)}
               />

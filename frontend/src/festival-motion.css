@@ -233,9 +233,9 @@
   color: #24190c;
   font-variant-numeric: lining-nums tabular-nums;
 }
-#home .hero-prize-amount > [aria-hidden="true"] {
-  display: inline-block;
-  min-width: 9ch;
+#home .hero-prize-unannounced {
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  letter-spacing: .045em;
 }
 #home .hero-prize-pool { position: relative; overflow: hidden; }
 #home .hero-prize-pool::after {
