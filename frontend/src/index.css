@@ -230,9 +230,9 @@ section[id] {
   max-width: 1310px;
   margin: 0 auto;
   padding: 0 32px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
   height: 100%;
 }
@@ -240,6 +240,7 @@ section[id] {
 .ts-brand {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: 12px;
   cursor: pointer;
   text-decoration: none;
@@ -292,7 +293,12 @@ section[id] {
 .ts-desktop-nav {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 26px;
+}
+
+.ts-nav-actions {
+  justify-self: end;
 }
 
 .ts-nav-link {
