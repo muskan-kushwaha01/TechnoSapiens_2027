@@ -307,7 +307,7 @@ export default function ParticipantProfile({
                         <div className="ts-event-card-details">
                           <div className="ts-event-detail-item">
                             <span className="ts-detail-label">DATE & SCHEDULE:</span>
-                            <span className="ts-detail-val">{ev.date || 'FEB 2-3, 2027'}</span>
+                            <span className="ts-detail-val">{ev.date || 'FEB 8-9, 2027'}</span>
                           </div>
                           <div className="ts-event-detail-item">
                             <span className="ts-detail-label">PARTICIPATION:</span>

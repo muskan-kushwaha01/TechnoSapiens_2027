@@ -4,21 +4,21 @@ import MangaRobotAbout from './MangaRobotAbout';
 const PILLARS = [
   {
     code: '01',
-    title: 'REAL-WORLD CHALLENGES',
-    desc: 'Live algorithms, real-time debugging, and hands-on hardware — built and tested live on campus.',
-    telemetry: 'SYS // HARDWARE_ARENA_SYNC',
+    title: 'INNOVATION IN ACTION',
+    desc: 'Two days of hands-on engineering, live problem-solving, and emerging technology built and tested on campus.',
+    telemetry: 'SYS // INNOVATION_ARENA_SYNC',
   },
   {
     code: '02',
-    title: 'OPEN TO ALL',
-    desc: '100% free entry for all undergraduate and postgraduate students nationwide. Pure merit, zero barriers.',
-    telemetry: 'ACCESS // OPEN_PASSPORT_ACTIVE',
+    title: 'CREATIVITY & COLLABORATION',
+    desc: 'A shared space for coders, designers, and makers to team up, exchange ideas, and bring bold concepts to life.',
+    telemetry: 'COLLAB // CREATIVE_COHORT_SYNC',
   },
   {
     code: '03',
-    title: 'THE BUILDER COHORT',
-    desc: 'Robotics builders, AI engineers, and design visionaries competing across six national arenas.',
-    telemetry: 'LINK // COHORT_NETWORK_READY',
+    title: 'THE FESTIVAL EXPERIENCE',
+    desc: 'Taking place on 8–9 February 2027 at IITM Campus, New Delhi — uniting builders, showcases, and campus tech culture.',
+    telemetry: 'FEST // FEB_8_9_2027_READY',
   },
 ];
 
@@ -69,6 +69,10 @@ export default function AboutSection() {
                 BUILT FOR THE <span className="ts-title-red">CURIOUS.</span>
               </h2>
             </div>
+
+            <p className="ts-about-lead-copy">
+              Returning on <strong>8–9 February 2027</strong>, TechnoSapiens 2027 is AIEC&apos;s upcoming flagship technology festival at IITM Campus, New Delhi — celebrating curiosity, creative engineering, and collaborative problem-solving.
+            </p>
 
             {/* Interactive Pillars */}
             <div className="ts-about-pillars" role="tablist" aria-label="Festival pillars">

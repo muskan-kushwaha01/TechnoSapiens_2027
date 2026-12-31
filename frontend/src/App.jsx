@@ -20,6 +20,7 @@ import LegalPages from './components/LegalPages';
 import Footer from './components/Footer';
 import ErrorBoundary from './components/ErrorBoundary';
 import CartModal from './components/CartModal';
+import ComingSoonModal from './components/ComingSoonModal';
 import { participantService } from './services/participantService.js';
 
 const CART_STORAGE_KEY = 'ts_event_cart_v1';
@@ -96,7 +97,7 @@ export default function App() {
     const main = document.querySelector('main');
     if (!main) return;
     const selectors = [
-      '.ts-section-header-editorial', '.ts-about-pillar-row',
+      '.ts-section-header-editorial', '.ts-about-lead-copy', '.ts-about-pillar-row',
       '.ts-about-right-visual', '.se-card', '.se-toolbar',
       '.ts-cal-top-bar', '.ts-cal-row', '.ts-faq-item',
       '.ts-sponsors-marquee', '.ts-book-cover', '.ts-cta-box'
@@ -364,23 +365,7 @@ export default function App() {
             onOpenRegister={() => handleOpenRegister(null)}
           />
 
-          {/* Floating Circular Cart Icon */}
-          <button
-            type="button"
-            className="ts-floating-cart-btn"
-            onClick={() => setIsCartOpen(true)}
-            aria-label={`Open event cart (${cartItems.length} selected)`}
-            title="View Event Cart"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="9" cy="21" r="1" />
-              <circle cx="20" cy="21" r="1" />
-              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-            </svg>
-            {cartItems.length > 0 && (
-              <span className="ts-floating-cart-badge">{cartItems.length}</span>
-            )}
-          </button>
+          {/* Floating Circular Cart Icon removed in Pre-Launch mode */}
         </>
       )}
 
@@ -411,16 +396,11 @@ export default function App() {
         />
       )}
 
-      {/* REGISTRATION MODAL (SINGLE DROPDOWN OR MULTI-EVENT CART CHECKOUT, NO ESC CLOSING) */}
-      {isRegisterOpen && (
-        <ParticipantRegistration
-          preselectedEvent={preselectedEventForRegister}
-          cartEvents={cartEventsForRegister}
-          onClearCart={handleClearCart}
-          onClose={handleCloseRegister}
-          onOpenProfile={handleOpenProfileAfterRegistration}
-        />
-      )}
+      {/* PRE-LAUNCH REGISTRATION COMING SOON MODAL */}
+      <ComingSoonModal
+        isOpen={isRegisterOpen}
+        onClose={handleCloseRegister}
+      />
 
       {/* LOGIN / SIGN-UP MODAL (REFERENCE SCREENSHOT 1, NO ESC CLOSING) */}
       {isLoginModalOpen && (

@@ -47,6 +47,120 @@
   pointer-events: none;
 }
 
+.shirom-events .se-coming-soon-panel {
+  position: relative;
+  margin-top: 8px;
+  background: #FCF3EA;
+  color: #111111;
+  border: 3px solid #111111;
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 #D7192D;
+  overflow: hidden;
+}
+
+.shirom-events .se-coming-soon-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 22px;
+  background: #141414;
+  color: #FCF3EA;
+  border-bottom: 2.5px solid #111111;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.shirom-events .se-coming-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shirom-events .se-coming-soon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D7192D;
+  box-shadow: 0 0 0 3px rgba(215, 25, 45, 0.3);
+  animation: sePulseDot 1.8s ease-in-out infinite;
+}
+
+.shirom-events .se-coming-soon-date {
+  color: #FCF3EA;
+  padding: 4px 10px;
+  border: 1.5px solid rgba(252, 243, 234, 0.35);
+  border-radius: 3px;
+}
+
+.shirom-events .se-coming-soon-body {
+  padding: 48px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shirom-events .se-coming-soon-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #D7192D;
+  text-transform: uppercase;
+}
+
+.shirom-events .se-coming-soon-title {
+  margin: 0 0 14px;
+  font-family: var(--font-condensed);
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.shirom-events .se-coming-soon-copy {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #2c2825;
+}
+
+@keyframes sePulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 640px) {
+  .shirom-events .se-coming-soon-panel {
+    box-shadow: 5px 5px 0 #D7192D;
+  }
+
+  .shirom-events .se-coming-soon-body {
+    padding: 34px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shirom-events .se-coming-soon-dot {
+    animation: none;
+  }
+}
+
 #events.shirom-events > .ts-container {
   position: relative;
   z-index: 1;

@@ -3,19 +3,11 @@ import React, { useEffect, useRef, useState } from 'react';
 export default function Navbar({
   activeSection,
   onNavigate,
-  onOpenRegister,
-  onOpenLogin,
-  onOpenDashboard,
-  onLogout,
-  isAuthenticated = false,
-  currentUser = null
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const drawerRef = useRef(null);
-  const accountMenuRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -60,20 +52,6 @@ export default function Navbar({
       drawerRef.current.focus();
     }
   }, [drawerOpen]);
-
-  // Close account dropdown on outside click
-  useEffect(() => {
-    if (!accountMenuOpen) return;
-    const handleOutsideClick = (e) => {
-      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target)) {
-        setAccountMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleOutsideClick);
-    return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-    };
-  }, [accountMenuOpen]);
 
   const handleNavClick = (id) => {
     onNavigate(id);
@@ -124,122 +102,8 @@ export default function Navbar({
             })}
           </nav>
 
-          {/* RIGHT: Login/Register OR Account Icon */}
+          {/* RIGHT: Hamburger Toggle (Mobile) */}
           <div className="ts-nav-actions">
-            {!isAuthenticated ? (
-              <>
-                {/* Desktop Login Button */}
-                <button
-                  type="button"
-                  className="ts-btn-login"
-                  onClick={onOpenLogin}
-                  aria-label="Login or Sign Up to TechnoSapiens"
-                >
-                  LOGIN
-                </button>
-
-                {/* Desktop Register Button (hidden in mobile top bar, available in drawer) */}
-                <button
-                  type="button"
-                  className="ts-btn-register ts-header-register-btn"
-                  onClick={onOpenRegister}
-                  aria-label="Register for Technosapiens 2027"
-                >
-                  <span>REGISTER</span>
-                  <svg
-                    className="ts-arrow-icon"
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7" />
-                    <polyline points="7 7 17 7 17 17" />
-                  </svg>
-                </button>
-              </>
-            ) : (
-              /* Authenticated: Single Account Icon Button with Dropdown */
-              <div className="ts-account-wrapper" ref={accountMenuRef}>
-                <button
-                  type="button"
-                  className={`ts-btn-account ${accountMenuOpen ? 'is-active' : ''}`}
-                  onClick={() => setAccountMenuOpen((v) => !v)}
-                  aria-label="Account Menu"
-                  aria-expanded={accountMenuOpen}
-                >
-                  <span className="ts-account-avatar">
-                    {currentUser?.fullName ? currentUser.fullName.charAt(0).toUpperCase() : 'U'}
-                  </span>
-                  <span className="ts-account-text">ACCOUNT</span>
-                  <svg
-                    className={`ts-account-chevron ${accountMenuOpen ? 'is-open' : ''}`}
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
-                </button>
-
-                {accountMenuOpen && (
-                  <div className="ts-account-dropdown" role="menu">
-                    <div className="ts-account-dropdown-header">
-                      <strong className="ts-dropdown-user-name">
-                        {currentUser?.fullName || 'Student Participant'}
-                      </strong>
-                      <span className="ts-dropdown-user-email">
-                        {currentUser?.email || 'Logged In Candidate'}
-                      </span>
-                    </div>
-                    <div className="ts-account-dropdown-divider" />
-                    <button
-                      type="button"
-                      className="ts-dropdown-item"
-                      role="menuitem"
-                      onClick={() => {
-                        setAccountMenuOpen(false);
-                        if (onOpenDashboard) onOpenDashboard();
-                      }}
-                    >
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                        <circle cx="12" cy="7" r="4" />
-                      </svg>
-                      <span>Student Dashboard</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="ts-dropdown-item is-danger"
-                      role="menuitem"
-                      onClick={() => {
-                        setAccountMenuOpen(false);
-                        if (onLogout) onLogout();
-                      }}
-                    >
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                        <polyline points="16 17 21 12 16 7" />
-                        <line x1="21" y1="12" x2="9" y2="12" />
-                      </svg>
-                      <span>Logout</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-
             {/* Hamburger Toggle (Mobile) */}
             <button
               type="button"
@@ -316,72 +180,6 @@ export default function Navbar({
             );
           })}
         </ul>
-
-        {/* Drawer Footer Actions */}
-        <div className="ts-drawer-footer">
-          {!isAuthenticated ? (
-            <>
-              <button
-                type="button"
-                className="ts-drawer-btn-login"
-                onClick={() => {
-                  setDrawerOpen(false);
-                  if (onOpenLogin) onOpenLogin();
-                }}
-              >
-                <span>LOGIN / SIGN UP</span>
-              </button>
-
-              <button
-                type="button"
-                className="ts-drawer-btn-register"
-                onClick={() => {
-                  setDrawerOpen(false);
-                  onOpenRegister();
-                }}
-              >
-                <span>REGISTER NOW</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </button>
-            </>
-          ) : (
-            <>
-              <div className="ts-drawer-user-info">
-                <strong>{currentUser?.fullName || 'Participant'}</strong>
-                <span>{currentUser?.email || 'Logged In Candidate'}</span>
-              </div>
-
-              <button
-                type="button"
-                className="ts-drawer-btn-dashboard"
-                onClick={() => {
-                  setDrawerOpen(false);
-                  if (onOpenDashboard) onOpenDashboard();
-                }}
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-                <span>MY DASHBOARD</span>
-              </button>
-
-              <button
-                type="button"
-                className="ts-drawer-btn-logout"
-                onClick={() => {
-                  setDrawerOpen(false);
-                  if (onLogout) onLogout();
-                }}
-              >
-                <span>LOGOUT</span>
-              </button>
-            </>
-          )}
-        </div>
       </div>
     </>
   );

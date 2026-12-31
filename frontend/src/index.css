@@ -6286,25 +6286,37 @@ section[id] {
 
 .ts-sponsor-img-card {
   flex: 0 0 auto;
-  width: 260px;
-  height: 132px;
+  width: 240px;
+  height: 126px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 10px;
   overflow: hidden;
-  border: 1.5px solid rgba(252, 243, 234, 0.16);
-  background-color: #141312;
+  border: 2px solid rgba(252, 243, 234, 0.22);
+  background-color: #FFFFFF;
   box-shadow: 4px 4px 0 #000000;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.ts-sponsor-img-card:hover {
+.ts-sponsor-link-card {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ts-sponsor-img-card:hover,
+.ts-sponsor-link-card:focus-visible {
   transform: translateY(-3px);
   border-color: var(--accent-red, #D7192D);
+  box-shadow: 5px 5px 0 var(--accent-red, #D7192D);
+  outline: none;
 }
 
 .ts-sponsor-img-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -7079,6 +7091,18 @@ section[id] {
   background: var(--accent-red);
   box-shadow: 0 0 8px rgba(215, 25, 45, 0.65);
   flex-shrink: 0;
+  animation: tsAboutDotPulse 2s ease-in-out infinite;
+}
+
+@keyframes tsAboutDotPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.28);
+    opacity: 0.72;
+  }
 }
 
 .ts-mecha-telemetry {
@@ -7122,5 +7146,9 @@ section[id] {
   .ts-about-image-only.ts-about-mecha-trigger,
   .about-mecha-art .about-mecha-svg {
     transition: none;
+  }
+
+  .ts-mecha-status-dot {
+    animation: none;
   }
 }

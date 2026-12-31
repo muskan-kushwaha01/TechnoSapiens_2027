@@ -9,7 +9,7 @@ export const EVENT_META = {
   organizer: "Artificial Intelligence & Electronics Club (AIEC)",
   institution: "Institute of Information Technology & Management (IITM)",
   affiliation: "Affiliated to GGSIP University, New Delhi",
-  dates: "FEBRUARY 2-3, 2027",
+  dates: "FEBRUARY 8-9, 2027",
   venue: "IITM Campus, Institutional Area, D-Block, Janakpuri, New Delhi - 110058",
   contactEmail: "aiec@iitmipu.ac.in",
   contactPhone: "+91 (011) 2852-0882 / 2852-0883",
@@ -19,13 +19,13 @@ export const EVENT_META = {
 };
 
 // Homepage countdown target.
-// Event date: 2 February 2027 (Asia/Kolkata timezone: +05:30).
+// Event date: 8 February 2027 (Asia/Kolkata timezone: +05:30).
 // Adjust `targetISO` if the date or time changes — update here in one place.
 export const EVENT_COUNTDOWN = {
-  targetISO: "2027-02-02T09:00:00+05:30",
-  endISO: "2027-02-03T18:00:00+05:30",
+  targetISO: "2027-02-08T09:00:00+05:30",
+  endISO: "2027-02-09T18:00:00+05:30",
   year: 2027,
-  dateLabel: "02 FEB 2027",
+  dateLabel: "08 FEB 2027",
   locationLine: "AIEC @ IITM JANAKPURI — NEW DELHI",
 };
 
@@ -45,7 +45,7 @@ export const EVENTS_DATA = [
     category: "HACKATHON",
     categoryLabel: "36-Hour Autonomous Hackathon",
     tagline: "Build Next-Generation Autonomous Systems & Edge AI",
-    date: "FEBRUARY 2-3, 2027",
+    date: "FEBRUARY 8-9, 2027",
     time: "09:00 AM (36H CONTINUOUS)",
     location: "Innovation Hub & Computing Lab 4, IITM",
     prize: "INR 1,50,000",
@@ -80,7 +80,7 @@ export const EVENTS_DATA = [
     category: "ROBOTICS",
     categoryLabel: "Autonomous Robotics & Embedded Arena",
     tagline: "High-Precision Embedded Vision & Autonomous Arena Navigation",
-    date: "FEBRUARY 2, 2027",
+    date: "FEBRUARY 8, 2027",
     time: "11:30 AM - 05:00 PM",
     location: "IITM Central Multipurpose Arena",
     prize: "INR 75,000",
@@ -113,7 +113,7 @@ export const EVENTS_DATA = [
     category: "RESEARCH",
     categoryLabel: "Speed Algorithmic & Cryptographic Clash",
     tagline: "Ultra-Fast Data Structures, Graph Theory & Micro-Optimizations",
-    date: "FEBRUARY 2, 2027",
+    date: "FEBRUARY 8, 2027",
     time: "02:00 PM - 05:30 PM",
     location: "IITM High Performance Computing Labs 1 & 2",
     prize: "INR 50,000",
@@ -146,7 +146,7 @@ export const EVENTS_DATA = [
     category: "HACKATHON",
     categoryLabel: "Decentralized Protocols & Security Audit",
     tagline: "Smart Contract Vulnerability Hunting & Consensus Engineering",
-    date: "FEBRUARY 3, 2027",
+    date: "FEBRUARY 9, 2027",
     time: "10:00 AM - 03:00 PM",
     location: "IITM Seminar Hall A",
     prize: "INR 60,000",
@@ -178,7 +178,7 @@ export const EVENTS_DATA = [
     category: "DESIGN",
     categoryLabel: "Y2K Interface & Physical Product Design Arena",
     tagline: "Authentic Hardware-Inspired UX, Tactile Interfaces & Digital Design",
-    date: "FEBRUARY 3, 2027",
+    date: "FEBRUARY 9, 2027",
     time: "10:30 AM - 02:30 PM",
     location: "Design & Multimedia Studio, IITM",
     prize: "INR 40,000",
@@ -210,7 +210,7 @@ export const EVENTS_DATA = [
     category: "RESEARCH",
     categoryLabel: "National Tech Quiz & Research Paper Symposium",
     tagline: "Computing History, Quantum Paradigms & Future Computing Research",
-    date: "FEBRUARY 3, 2027",
+    date: "FEBRUARY 9, 2027",
     time: "01:00 PM - 04:30 PM",
     location: "IITM Main Auditorium",
     prize: "INR 35,000",
@@ -242,7 +242,7 @@ export const EVENTS_DATA = [
     category: "HACKATHON",
     categoryLabel: "24-Hour Full-Stack & Cloud Hackathon",
     tagline: "Rapid Product Prototyping, Scalable APIs & Cloud Deployment",
-    date: "FEBRUARY 2-3, 2027",
+    date: "FEBRUARY 8-9, 2027",
     time: "12:00 PM (24H SPRINT)",
     location: "Innovation Hub & Lab 2, IITM",
     prize: "INR 55,000",
@@ -275,7 +275,7 @@ export const EVENTS_DATA = [
     category: "ROBOTICS",
     categoryLabel: "Autonomous Robo-Sumo & Combat Arena",
     tagline: "High-Torque Mechatronics, Sensor Fusion & Arena Combat",
-    date: "FEBRUARY 2, 2027",
+    date: "FEBRUARY 8, 2027",
     time: "01:30 PM - 06:00 PM",
     location: "IITM Outdoor Robotics Ring",
     prize: "INR 50,000",
@@ -308,7 +308,7 @@ export const EVENTS_DATA = [
     category: "ROBOTICS",
     categoryLabel: "Applied Computer Vision & AI Agents",
     tagline: "Real-Time Multimodal Inference & Autonomous Reasoning",
-    date: "FEBRUARY 3, 2027",
+    date: "FEBRUARY 9, 2027",
     time: "10:00 AM - 03:30 PM",
     location: "AI & Neural Compute Lab, IITM",
     prize: "INR 45,000",
@@ -341,7 +341,7 @@ export const EVENTS_DATA = [
     category: "DESIGN",
     categoryLabel: "Graphic Design & Brand Identity Arena",
     tagline: "Visual Storytelling, Editorial Typography & Brand Systems",
-    date: "FEBRUARY 2, 2027",
+    date: "FEBRUARY 8, 2027",
     time: "11:00 AM - 02:30 PM",
     location: "Creative Media Lab, IITM",
     prize: "INR 30,000",
@@ -374,7 +374,7 @@ export const EVENTS_DATA = [
     category: "DESIGN",
     categoryLabel: "Web Design & Interactive Frontend Craft",
     tagline: "Responsive Web Layouts, Motion Systems & Accessible UI",
-    date: "FEBRUARY 3, 2027",
+    date: "FEBRUARY 9, 2027",
     time: "11:00 AM - 03:00 PM",
     location: "Web & Multimedia Studio, IITM",
     prize: "INR 35,000",
@@ -407,7 +407,7 @@ export const EVENTS_DATA = [
     category: "RESEARCH",
     categoryLabel: "Deep-Tech Research & Whitepaper Pitch",
     tagline: "Peer-Reviewed Technical Papers, AI Ethics & Next-Gen Systems",
-    date: "FEBRUARY 3, 2027",
+    date: "FEBRUARY 9, 2027",
     time: "09:30 AM - 01:00 PM",
     location: "Seminar Hall C, IITM",
     prize: "INR 32,000",
@@ -438,7 +438,7 @@ export const EVENTS_DATA = [
 export const SCHEDULE_DATA = [
   {
     day: "DAY_01",
-    date: "Tuesday, February 2, 2027",
+    date: "Monday, February 8, 2027",
     tagline: "Inaugural Keynote, Hackathon Kickoff & Main Arena Qualifiers",
     items: [
       {
@@ -501,7 +501,7 @@ export const SCHEDULE_DATA = [
   },
   {
     day: "DAY_02",
-    date: "Wednesday, February 3, 2027",
+    date: "Tuesday, February 9, 2027",
     tagline: "Design Sprints, Protocol Audits, Jury Expo & Felicitation",
     items: [
       {
@@ -644,23 +644,23 @@ export const TEAM_MEMBERS = [
 
 export const FAQS_DATA = [
   {
-    q: "WHO IS ELIGIBLE TO PARTICIPATE IN TECHNOSAPIENS 2027?",
-    a: "TechnoSapiens is open to all enrolled undergraduate and postgraduate students from recognized universities and technical institutes across India. A valid college/university identity card is mandatory during physical registration."
+    q: "WHEN WILL REGISTRATIONS OPEN?",
+    a: "Registrations for TechnoSapiens 2027 will open soon. Stay tuned for official announcements."
   },
   {
     q: "IS THERE ANY REGISTRATION FEE FOR THE EVENTS?",
-    a: "No. In accordance with AIEC and IITM academic outreach principles, participation in all TechnoSapiens 2027 competitions, workshops, and symposiums is 100% free of cost."
+    a: "Yes, registration fees will vary for different events. The respective participation fees will be announced along with registration details."
   },
   {
-    q: "CAN A CANDIDATE REGISTER FOR MULTIPLE EVENTS?",
-    a: "Yes, provided the event schedules do not overlap. Note that the CYBER_FORGE hackathon runs continuously for 36 hours from Day 01 morning to Day 02 noon."
+    q: "CAN A PARTICIPANT REGISTER FOR MULTIPLE EVENTS?",
+    a: "Yes, participants may register for multiple events, subject to individual event rules and scheduling."
   },
   {
-    q: "WILL HARDWARE BE PROVIDED FOR THE ROBOTICS ARENA?",
-    a: "Basic power drops (230V AC, 5V/12V DC benches), soldering stations, and standard test equipment will be available at the AIEC Hardware Sandbox. Teams must bring their core bot chassis, microcontrollers, and sensory modules."
+    q: "WHEN AND WHERE WILL TECHNOSAPIENS 2027 TAKE PLACE?",
+    a: "TechnoSapiens 2027 will take place on 8–9 February 2027 at IITM Campus, New Delhi."
   },
   {
-    q: "WHAT ABOUT ACCOMMODATION AND FOOD FOR OVERNIGHT HACKERS?",
-    a: "All verified CYBER_FORGE hackathon participants will be provided with overnight workspace access, high-speed wired internet, designated rest zones, meals, and continuous refreshments inside the IITM campus."
+    q: "WHERE CAN I GET UPDATES ABOUT REGISTRATIONS AND FESTIVAL ANNOUNCEMENTS?",
+    a: "Follow the official AIEC communication channels for the latest announcements and updates."
   }
 ];

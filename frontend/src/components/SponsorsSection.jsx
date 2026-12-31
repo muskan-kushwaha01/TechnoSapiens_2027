@@ -1,12 +1,41 @@
 import React from 'react';
+import crumbldLogo from '../assets/gallery/Crumbld.jpeg';
+import craftedloopLogo from '../assets/gallery/craftedloop.jpeg';
+import hireflowLogo from '../assets/gallery/Hireflow.jpeg';
+import belgianWaffleLogo from '../assets/gallery/Belgian Waffle.png';
+import munchLabLogo from '../assets/gallery/Munch Lab.jpeg';
 
-const SPONSOR_IMAGES = [
-  { id: 'sp-1', src: '/sponsors/sponsor-1.svg', alt: 'Nexus Labs — Event Sponsor' },
-  { id: 'sp-2', src: '/sponsors/sponsor-2.svg', alt: 'Optic Core — Event Sponsor' },
-  { id: 'sp-3', src: '/sponsors/sponsor-3.svg', alt: 'Synth Grid — Event Sponsor' },
-  { id: 'sp-4', src: '/sponsors/sponsor-4.svg', alt: 'Volt Forge — Event Sponsor' },
-  { id: 'sp-5', src: '/sponsors/sponsor-5.svg', alt: 'Apex Stack — Event Sponsor' },
-  { id: 'sp-6', src: '/sponsors/sponsor-6.svg', alt: 'Kinetix IO — Event Sponsor' },
+const SPONSORS = [
+  {
+    id: 'crumbld',
+    name: 'Crumbld',
+    src: crumbldLogo,
+    instagram: 'https://www.instagram.com/crumbld_',
+  },
+  {
+    id: 'craftedloop',
+    name: 'Craftedloop',
+    src: craftedloopLogo,
+    instagram: null,
+  },
+  {
+    id: 'hireflow',
+    name: 'HireFlow',
+    src: hireflowLogo,
+    instagram: 'https://www.instagram.com/hireflow.tech',
+  },
+  {
+    id: 'belgian-waffle',
+    name: 'The Belgian Waffle',
+    src: belgianWaffleLogo,
+    instagram: 'https://www.instagram.com/thebelgianwaffleco',
+  },
+  {
+    id: 'munch-lab',
+    name: 'The Munch Lab',
+    src: munchLabLogo,
+    instagram: 'https://www.instagram.com/the_munchlab.official',
+  },
 ];
 
 export default function SponsorsSection() {
@@ -27,15 +56,44 @@ export default function SponsorsSection() {
 
         <div className="ts-sponsors-marquee" aria-label="Event sponsors">
           <div className="ts-sponsors-track">
-            {[...SPONSOR_IMAGES, ...SPONSOR_IMAGES].map((item, idx) => (
-              <div
-                key={`${item.id}-${idx}`}
-                className="ts-sponsor-img-card"
-                aria-hidden={idx >= SPONSOR_IMAGES.length}
-              >
-                <img src={item.src} alt={idx >= SPONSOR_IMAGES.length ? '' : item.alt} loading="lazy" />
-              </div>
-            ))}
+            {[...SPONSORS, ...SPONSORS].map((item, idx) => {
+              const isDuplicate = idx >= SPONSORS.length;
+              const content = (
+                <img
+                  src={item.src}
+                  alt={isDuplicate ? '' : `${item.name} — Event Sponsor`}
+                  loading="lazy"
+                />
+              );
+
+              if (item.instagram) {
+                return (
+                  <a
+                    key={`${item.id}-${idx}`}
+                    href={item.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ts-sponsor-img-card ts-sponsor-link-card"
+                    aria-hidden={isDuplicate || undefined}
+                    tabIndex={isDuplicate ? -1 : undefined}
+                    aria-label={isDuplicate ? undefined : `${item.name} on Instagram (opens in a new tab)`}
+                    title={isDuplicate ? undefined : `${item.name} — Instagram`}
+                  >
+                    {content}
+                  </a>
+                );
+              }
+
+              return (
+                <div
+                  key={`${item.id}-${idx}`}
+                  className="ts-sponsor-img-card"
+                  aria-hidden={isDuplicate || undefined}
+                >
+                  {content}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

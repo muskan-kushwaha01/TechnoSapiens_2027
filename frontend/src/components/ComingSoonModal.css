@@ -1,0 +1,540 @@
+.ts-coming-soon-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(17, 17, 17, 0.78);
+  background-image: radial-gradient(rgba(252, 243, 234, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.ts-coming-soon-backdrop.is-open {
+  animation: tsModalFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ts-coming-soon-backdrop.is-closing {
+  animation: tsModalFadeOut 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.ts-coming-soon-dialog {
+  width: 100%;
+  max-width: 520px;
+  background: var(--paper-light, #FCF3EA);
+  color: #111111;
+  border: 3px solid #111111;
+  border-radius: 4px;
+  box-shadow: 8px 8px 0 #111111, 14px 14px 0 #D7192D;
+  overflow: hidden;
+  position: relative;
+}
+
+.ts-coming-soon-dialog.is-open {
+  animation: tsModalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ts-coming-soon-dialog.is-closing {
+  animation: tsModalPopOut 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* Top Command Bar */
+.ts-coming-soon-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #111111;
+  color: #FCF3EA;
+  border-bottom: 3px solid #111111;
+}
+
+.ts-coming-soon-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FCF3EA;
+}
+
+.ts-coming-soon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D7192D;
+  box-shadow: 0 0 0 3px rgba(215, 25, 45, 0.3);
+  animation: tsModalPulse 1.8s ease-in-out infinite;
+}
+
+/* Manga-styled Close Button */
+.ts-coming-soon-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  background: #FCF3EA;
+  color: #111111;
+  border: 2px solid #111111;
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 #D7192D;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.ts-coming-soon-close:hover,
+.ts-coming-soon-close:focus-visible {
+  background: #D7192D;
+  color: #FFFFFF;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #FCF3EA;
+  outline: none;
+}
+
+.ts-coming-soon-close:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #D7192D;
+}
+
+/* Moving Manga Speed-Line Divider Strip */
+.ts-coming-soon-speedstrip {
+  height: 7px;
+  background-color: #D7192D;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    #D7192D 0px,
+    #D7192D 10px,
+    #111111 10px,
+    #111111 15px
+  );
+  background-size: 28px 28px;
+  border-bottom: 2.5px solid #111111;
+  animation: tsSpeedStripe 2.4s linear infinite;
+}
+
+/* Main Body */
+.ts-coming-soon-body {
+  position: relative;
+  padding: 36px 28px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  isolation: isolate;
+}
+
+/* Subtle Architectural Grid + Halftone Corner Texture */
+.ts-coming-soon-bg-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+  background-size: 14px 14px, 28px 28px, 28px 28px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.9) 100%);
+}
+
+/* Technical Corner Crop Marks */
+.ts-cs-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #111111;
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.ts-cs-corner--tl {
+  top: 12px;
+  left: 12px;
+  border-width: 2.5px 0 0 2.5px;
+}
+
+.ts-cs-corner--tr {
+  top: 12px;
+  right: 12px;
+  border-width: 2.5px 2.5px 0 0;
+}
+
+.ts-cs-corner--bl {
+  bottom: 12px;
+  left: 12px;
+  border-width: 0 0 2.5px 2.5px;
+}
+
+.ts-cs-corner--br {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 2.5px 2.5px 0;
+}
+
+/* Animated Clock Emblem */
+.ts-coming-soon-icon-wrap {
+  position: relative;
+  margin-bottom: 18px;
+  animation: tsClockFloat 3.4s ease-in-out infinite;
+}
+
+.ts-coming-soon-icon {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #D7192D;
+  color: #FFFFFF;
+  border: 2.5px solid #111111;
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 #111111;
+  position: relative;
+}
+
+.ts-clock-svg {
+  overflow: visible;
+}
+
+.ts-clock-hand-hour {
+  transform-origin: 12px 12px;
+  animation: tsClockSpinSlow 16s linear infinite;
+}
+
+.ts-clock-hand-min {
+  transform-origin: 12px 12px;
+  animation: tsClockTick 4s steps(12, end) infinite;
+}
+
+/* Comic Sparks around Clock */
+.ts-icon-spark {
+  position: absolute;
+  background: #111111;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.ts-icon-spark--1 {
+  width: 10px;
+  height: 2.5px;
+  top: -6px;
+  right: -12px;
+  transform: rotate(-28deg);
+  animation: tsSparkBlink 2.2s ease-in-out infinite;
+}
+
+.ts-icon-spark--2 {
+  width: 8px;
+  height: 2.5px;
+  top: 6px;
+  right: -16px;
+  background: #D7192D;
+  transform: rotate(12deg);
+  animation: tsSparkBlink 2.2s ease-in-out 0.35s infinite;
+}
+
+.ts-icon-spark--3 {
+  width: 9px;
+  height: 2.5px;
+  bottom: 4px;
+  left: -15px;
+  transform: rotate(-18deg);
+  animation: tsSparkBlink 2.2s ease-in-out 0.7s infinite;
+}
+
+/* Kicker & Reveal Heading */
+.ts-coming-soon-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #D7192D;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: tsRevealUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
+}
+
+.ts-coming-soon-title {
+  font-family: var(--font-condensed);
+  font-size: clamp(2rem, 5vw, 2.65rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0 0 12px;
+  opacity: 0;
+  animation: tsRevealUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+}
+
+.ts-coming-soon-desc {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #262220;
+  margin: 0 0 22px;
+  max-width: 34ch;
+  opacity: 0;
+  animation: tsRevealUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+}
+
+/* Distinctive Two-Tone Manga Date & Venue Strip */
+.ts-coming-soon-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 2.5px solid #111111;
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 #111111;
+  overflow: hidden;
+  margin-bottom: 26px;
+  opacity: 0;
+  animation: tsRevealUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+}
+
+.ts-cs-meta-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  background: #111111;
+  color: #FCF3EA;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.ts-cs-meta-date svg {
+  color: #D7192D;
+}
+
+.ts-cs-meta-venue {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #111111;
+}
+
+/* STAY TUNED Button — matched to .ts-hero-btn-register */
+.ts-coming-soon-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 210px;
+  padding: 13px 28px;
+  background: #D7192D;
+  color: #FFFFFF;
+  border: 2px solid #111111;
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 #111111;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  animation: tsRevealUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.ts-coming-soon-cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -120%;
+  width: 60%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: tsBtnShimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ts-cta-arrow {
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1;
+  transition: transform 0.16s ease;
+}
+
+.ts-coming-soon-cta:hover,
+.ts-coming-soon-cta:focus-visible {
+  background: #b81425;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #111111;
+  outline: none;
+}
+
+.ts-coming-soon-cta:hover .ts-cta-arrow,
+.ts-coming-soon-cta:focus-visible .ts-cta-arrow {
+  transform: translateX(4px);
+}
+
+.ts-coming-soon-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111111;
+}
+
+/* Keyframes */
+@keyframes tsModalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tsModalFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes tsModalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tsModalPopOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+}
+
+@keyframes tsModalPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.7;
+  }
+}
+
+@keyframes tsSpeedStripe {
+  from { background-position: 0 0; }
+  to { background-position: 28px 0; }
+}
+
+@keyframes tsClockFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes tsClockSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes tsClockTick {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes tsSparkBlink {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes tsRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tsBtnShimmer {
+  0%, 62% { left: -120%; }
+  100% { left: 160%; }
+}
+
+@media (max-width: 520px) {
+  .ts-coming-soon-dialog {
+    box-shadow: 6px 6px 0 #111111, 10px 10px 0 #D7192D;
+  }
+
+  .ts-coming-soon-body {
+    padding: 30px 20px 26px;
+  }
+
+  .ts-close-esc {
+    display: none;
+  }
+
+  .ts-coming-soon-meta {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ts-cs-meta-date,
+  .ts-cs-meta-venue {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-coming-soon-backdrop,
+  .ts-coming-soon-dialog,
+  .ts-coming-soon-dot,
+  .ts-coming-soon-speedstrip,
+  .ts-coming-soon-icon-wrap,
+  .ts-clock-hand-hour,
+  .ts-clock-hand-min,
+  .ts-icon-spark,
+  .ts-coming-soon-kicker,
+  .ts-coming-soon-title,
+  .ts-coming-soon-desc,
+  .ts-coming-soon-meta,
+  .ts-coming-soon-cta,
+  .ts-coming-soon-cta::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

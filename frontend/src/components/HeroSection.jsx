@@ -125,7 +125,7 @@ export default function HeroSection({ isReady = true, onOpenRegister, onExploreE
                   <line x1="8" y1="2" x2="8" y2="6" />
                   <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                <span>FEB 2 – 3, 2027</span>
+                <span>FEB 8 – 9, 2027</span>
               </div>
 
               <span className="ts-detail-separator" aria-hidden="true">|</span>
