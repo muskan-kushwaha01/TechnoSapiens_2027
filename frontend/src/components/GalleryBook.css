@@ -1488,6 +1488,19 @@
     overflow: hidden;
   }
 
+  .ts-shrine-sanctuary.is-open .ts-gallery-main-wrapper {
+    max-width: 1160px;
+    padding-inline: 50px;
+  }
+
+  .ts-shrine-sanctuary.is-open .ts-memory-book-shell {
+    max-width: 1040px;
+  }
+
+  .ts-shrine-sanctuary.is-open .ts-book-opened-stage {
+    min-height: 560px;
+  }
+
   .ts-shrine-sanctuary .ts-gallery-main-wrapper {
     position: relative;
     z-index: 3;
@@ -1588,6 +1601,7 @@
     position: absolute;
     top: 8px;
     bottom: 8px;
+    z-index: 0;
     background: linear-gradient(
       180deg,
       #FCF3EA 0%,
@@ -1610,10 +1624,11 @@
   .ts-sakura-tree-img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: bottom center;
     mix-blend-mode: multiply;
     display: block;
+    filter: saturate(0.82) contrast(1.03);
   }
 
   /* Vertical Wooden Hashira Pillar */

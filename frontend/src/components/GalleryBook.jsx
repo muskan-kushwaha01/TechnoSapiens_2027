@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { MEMORY_BOOK_EVENTS } from '../data/galleryData.js';
 import collegeMangaSpread from '../assets/gallery/college_manga_spread.jpg';
 import collegeMangaPortrait from '../assets/gallery/college_manga_portrait.jpg';
+import sakuraTreeLeft from '../assets/gallery/sakura_tree_left.jpg';
+import sakuraTreeRight from '../assets/gallery/sakura_tree_right.jpg';
 import './GalleryBook.css';
 
 /**
@@ -657,7 +659,7 @@ export default function GalleryBook() {
       {/* =========================================================================
           DESKTOP-ONLY JAPANESE SHRINE ARCHITECTURAL ENVIRONMENT
           ========================================================================= */}
-      <div className={!isMobile ? 'ts-shrine-sanctuary' : undefined}>
+      <div className={!isMobile ? `ts-shrine-sanctuary${isOpen ? ' is-open' : ''}` : undefined}>
         {!isMobile && (
           <>
             <div className="ts-shrine-lintel" aria-hidden="true">
@@ -670,6 +672,9 @@ export default function GalleryBook() {
             </div>
 
             <div className="ts-shrine-wing ts-shrine-wing-left" aria-hidden="true">
+              <div className="ts-shrine-sakura-zone">
+                <img className="ts-sakura-tree-img" src={sakuraTreeLeft} alt="" loading="lazy" />
+              </div>
               <div className="ts-shrine-lantern">
                 <div className="ts-lantern-glow" />
                 <div className="ts-lantern-cord" />
@@ -692,6 +697,9 @@ export default function GalleryBook() {
             </div>
 
             <div className="ts-shrine-wing ts-shrine-wing-right" aria-hidden="true">
+              <div className="ts-shrine-sakura-zone">
+                <img className="ts-sakura-tree-img" src={sakuraTreeRight} alt="" loading="lazy" />
+              </div>
               <div className="ts-shrine-lantern">
                 <div className="ts-lantern-glow" />
                 <div className="ts-lantern-cord" />

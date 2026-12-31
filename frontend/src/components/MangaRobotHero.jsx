@@ -272,7 +272,7 @@ export default function MangaRobotHero() {
               fill="#111111"
               letterSpacing="0.08em"
             >
-              MECHA
+              TECHNO
             </text>
             <text
               x="22"
