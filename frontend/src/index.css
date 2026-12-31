@@ -761,6 +761,10 @@ section[id] {
     display: none;
   }
 
+  .ts-navbar-header .ts-navbar-container {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
   .ts-navbar-header .ts-nav-toggle {
     display: flex;
   }
