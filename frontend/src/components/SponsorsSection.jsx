@@ -4,6 +4,7 @@ import craftedloopLogo from '../assets/gallery/craftedloop.jpeg';
 import hireflowLogo from '../assets/gallery/Hireflow.jpeg';
 import belgianWaffleLogo from '../assets/gallery/Belgian Waffle.png';
 import munchLabLogo from '../assets/gallery/Munch Lab.jpeg';
+import sjniyaLogo from '../assets/gallery/sjniya_jwellers.jpeg';
 
 const SPONSORS = [
   {
@@ -35,6 +36,12 @@ const SPONSORS = [
     name: 'The Munch Lab',
     src: munchLabLogo,
     instagram: 'https://www.instagram.com/the_munchlab.official',
+  },
+  {
+    id: 'sjniya-fine-jewellery',
+    name: 'SJNIYA Fine Jewellery',
+    src: sjniyaLogo,
+    instagram: null,
   },
 ];
 
